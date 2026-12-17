@@ -3864,7 +3864,7 @@ uniform float uHd;uniform vec2 uRes;`).replace("#include <clipping_planes_fragme
 {float vd_=length(vViewPosition);if(vd_<uHd-.1){vec2 sc_=(gl_FragCoord.xy/uRes-.5)*vec2(uRes.x/uRes.y,1.);float n_=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));float r_=length(sc_+vec2(0.,.03));float k_=smoothstep(.26,.6,r_)*.42*smoothstep(.8,1.6,vd_);if(n_>=k_)discard;}}`)),e&&(r.uniforms.t=ce.time,r.vertexShader=r.vertexShader.replace("#include <common>",`#include <common>
 uniform float t;`).replace("#include <begin_vertex>",`#include <begin_vertex>
 #ifdef USE_INSTANCING
-float sw_=min(transformed.y*.1,.03+transformed.y*.03);float ph_=instanceMatrix[3].x*1.3+instanceMatrix[3].z*.9;transformed.x+=sin(t*1.6+ph_)*sw_;transformed.z+=cos(t*1.25+ph_*1.3)*sw_*.7;
+float sw_=min(transformed.y*.035,.012+transformed.y*.006);float ph_=instanceMatrix[3].x*1.3+instanceMatrix[3].z*.9;transformed.x+=sin(t*1.05+ph_)*sw_;transformed.z+=cos(t*.8+ph_*1.3)*sw_*.7;
 #endif`)),i&&(r.uniforms.uCt=ce.time,r.vertexShader=r.vertexShader.replace("#include <common>",`#include <common>
 attribute float aBlur;varying float vBlur;varying vec2 vCw;`).replace("#include <begin_vertex>",`#include <begin_vertex>
 vBlur=aBlur;`).replace("#include <project_vertex>",`#include <project_vertex>
