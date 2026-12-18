@@ -41,13 +41,13 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 #title small{position:absolute;bottom:10px;left:0;right:0;font-weight:500;opacity:.85;text-shadow:0 1px 4px #000}
 
 #creator{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding:16px;pointer-events:none}
-.cpanel{pointer-events:auto;width:min(380px,100%);padding:18px;display:flex;flex-direction:column;gap:12px;max-height:100%;overflow:auto}
+.cpanel{pointer-events:auto;width:min(430px,100%);padding:18px;display:flex;flex-direction:column;gap:12px;max-height:100%;overflow:auto}
 .cpanel label{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
 .cpanel input[type=text]{width:100%;font:800 1.15rem var(--body);padding:.45em .7em;border-radius:10px;border:2px solid var(--gold);background:#0d1226;color:var(--paper);-webkit-user-select:text;user-select:text}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
 .opts button{font-size:.9rem;padding:.4em .7em}
 .opts button[aria-pressed=true]{background:linear-gradient(#a8fff4,var(--teal));border-color:#0c6d64;box-shadow:0 3px 0 #0c6d64}
-.sw{width:36px;height:36px;border-radius:50%;padding:0}
+.sw{width:34px;height:34px;border-radius:50%;padding:0}.opts .sw[aria-pressed=true]{background-image:none;outline:3px solid #fff;outline-offset:2px}.cpage{display:flex;flex-direction:column;gap:10px}.cpage[hidden]{display:none}.ctabs button{flex:1}
 @media (max-width:760px){#creator{align-items:flex-end;justify-content:center}.cpanel{max-height:56%}}
 
 #story{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px 9vh;gap:16px;background:linear-gradient(rgba(13,18,38,.15),rgba(13,18,38,0) 40%,rgba(13,18,38,.85))}
@@ -167,13 +167,29 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 
   <div id="creator" hidden>
     <div class="pn cpanel">
-      <h2>Who will mend the Pattern?</h2>
-      <div><label for="cname">Your Mender's name</label><input type="text" id="cname" maxlength="14" autocomplete="off" placeholder="Type a name"></div>
-      <div><label>Look</label><div class="opts" id="cbody"></div></div>
-      <div><label>Colours</label><div class="opts" id="chue"></div></div>
-      <div><label>Your school year (sets how hard the maths is)</label><div class="opts" id="cyear"></div></div>
-      <div><label>Extras</label><div class="opts"><button id="chat" aria-pressed="true">Hat</button><button id="ccape" aria-pressed="true">Cape</button></div></div>
-      <button id="cgo" style="font-size:1.25rem">Begin the adventure</button>
+      <h2 id="ctitle">Make your Pi</h2>
+      <div class="opts"><span class="opts" id="cg"></span><button id="crand">Surprise me</button></div>
+      <div class="opts ctabs" id="ctabs"></div>
+      <div id="cpFace" class="cpage">
+        <div><label>Skin</label><div class="opts" id="ctone"></div></div>
+        <div><label>Eyes</label><div class="opts" id="ceyes"></div></div>
+        <div><label>Eye colour</label><div class="opts" id="cec"></div></div>
+        <div><label>Mouth</label><div class="opts" id="cmouth"></div></div>
+        <div><label>Extras</label><div class="opts" id="cex"></div></div>
+      </div>
+      <div id="cpHair" class="cpage" hidden>
+        <div><label>Hair</label><div class="opts" id="chair"></div></div>
+        <div><label>Hair colour</label><div class="opts" id="chc"></div></div>
+      </div>
+      <div id="cpClothes" class="cpage" hidden>
+        <div><label>Outfit</label><div class="opts" id="cbody"></div></div>
+        <div><label>Outfit colour</label><div class="opts" id="chue"></div></div>
+        <div><label>On the head</label><div class="opts" id="chatk"></div></div>
+        <div><label>Cape</label><div class="opts" id="ccape"></div></div>
+      </div>
+      <div><label>Pi grows up as you play. Take a look</label><div class="opts" id="cgrow"></div></div>
+      <div id="cyearRow"><label>Your school year (sets how hard the maths is)</label><div class="opts" id="cyear"></div></div>
+      <button id="cgo" style="font-size:1.25rem;position:sticky;bottom:0;flex:none">Begin the adventure</button>
     </div>
   </div>
 
@@ -221,6 +237,6 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
   <div id="fade"></div>
 </div>
 <script>addEventListener('error',function(e){if(window.READY)return;var m=document.getElementById('bootmsg');if(m)m.textContent=window.NOGL?m.textContent:/WebGL/i.test(e.message||'')?'This browser could not start 3D graphics. Quit the browser fully, open it again and try once more.':'Something went wrong while loading: '+(e.message||'unknown error');});</script>
-<script type="module" src="game.js?v=1797582499"></script>
+<script type="module" src="game.js?v=1797584933"></script>
 </body>
 </html>
