@@ -105,7 +105,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#8e96ab,#cfd6e6);transition:width .5s}
 #foe small{display:block;margin-top:4px;font-weight:500}
 #me{position:absolute;left:12px;top:12px;padding:8px 12px;font-size:.92rem;line-height:1.6}
-.pip{display:inline-block;width:15px;height:15px;border-radius:50%;border:2px solid var(--gold);background:rgba(0,0,0,.4);margin-right:3px;vertical-align:-2px}
+.hrt{display:inline-block;margin-right:2px;vertical-align:-3px}.hrt svg{fill:rgba(0,0,0,.35);stroke:#a99bb8;stroke-width:2}.hrt.on svg{fill:#ff4d67;stroke:#ffd0d6;filter:drop-shadow(0 0 4px rgba(255,77,103,.7))} .pip{display:inline-block;width:15px;height:15px;border-radius:50%;border:2px solid var(--gold);background:rgba(0,0,0,.4);margin-right:3px;vertical-align:-2px}
 .pip.on{background:radial-gradient(#fff,var(--gold));box-shadow:0 0 8px var(--gold)}
 #runes{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(760px,calc(100% - 24px))}
 #runes button{display:flex;flex-direction:column;align-items:center;min-width:118px;line-height:1.2;font-size:1.15rem}
@@ -160,7 +160,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 
   <div id="title" class="screen" hidden>
     <h1 class="logo">Maths<span>World</span></h1>
-    <p class="sub">The Shattered Pattern</p>
+    <p class="sub">The Legend of Pi</p>
     <div class="btns"><button id="btnContinue" hidden>Continue</button><button id="btnNew">New adventure</button></div>
     <small>Models by Kay Lousberg (KayKit) and Quaternius, CC0. Progress saves in this browser.</small>
   </div>
@@ -225,17 +225,17 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
     <small id="eqLvl"></small><div id="eqText"></div>
     <div id="beamWrap"><div id="post"></div><div id="beam"><div class="pan" id="panL"></div><div class="pan" id="panR"></div></div></div>
     <div id="opRow"></div>
-    <form id="xform"><label for="xin">One crystal is worth</label><input id="xin" autocomplete="off" inputmode="text"><button>Cast Mend</button><button type="button" class="ghost" id="xcancel">Step back</button></form>
+    <form id="xform"><label for="xin">One crystal is worth</label><input id="xin" autocomplete="off" inputmode="text"><button>Cast</button><button type="button" class="ghost" id="xcancel">Step back</button></form>
     <p id="xfb"></p>
   </div></div>
 
   <div id="modal" hidden><div class="pn mp" id="modalBody"></div></div>
   <div id="banner"></div><div id="toast"></div>
-  <div id="boot" class="screen"><h1 class="logo">Maths<span>World</span></h1><p class="sub">The Shattered Pattern</p><div class="load"><i id="bar"></i></div><p id="bootmsg" style="font-weight:500">Gathering the pieces of the Pattern…</p></div>
+  <div id="boot" class="screen"><h1 class="logo">Maths<span>World</span></h1><p class="sub">The Legend of Pi</p><div class="load"><i id="bar"></i></div><p id="bootmsg" style="font-weight:500">Gathering the shards of the Heartstone…</p></div>
   <div id="lost" class="screen" hidden style="background:radial-gradient(circle at 50% 35%,#27367a,#0d1226 70%);z-index:60"><h2 style="margin:0">One moment…</h2><p style="max-width:440px;font-weight:500">The graphics paused. Your progress is saved. MathsWorld is switching to faster graphics.</p><button id="lostBtn" class="btn" hidden>Reload the game</button></div>
   <div id="fade"></div>
 </div>
 <script>addEventListener('error',function(e){if(window.READY)return;var m=document.getElementById('bootmsg');if(m)m.textContent=window.NOGL?m.textContent:/WebGL/i.test(e.message||'')?'This browser could not start 3D graphics. Quit the browser fully, open it again and try once more.':'Something went wrong while loading: '+(e.message||'unknown error');});</script>
-<script type="module" src="game.js?v=1797595514"></script>
+<script type="module" src="game.js?v=1797595763"></script>
 </body>
 </html>
