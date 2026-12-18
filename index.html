@@ -90,7 +90,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 @media (prefers-reduced-motion:reduce){.spinwheel{animation:none}}
 #qdial{display:flex;align-items:center;gap:8px;flex:1 1 100%}#qdial[hidden]{display:none}#qdial input{flex:1;accent-color:var(--teal);height:28px}#qdial b{font-family:var(--display);font-size:1.5rem;color:var(--gold);min-width:3.2em;text-align:right}#qdial button{min-width:44px;font-size:1.3rem;padding:4px 0}
 @media (max-height:640px){#qart svg{max-height:104px}}
-#qtext{font-family:var(--display);font-size:clamp(1.3rem,3.8vw,1.9rem);margin:.4em 0 .5em;line-height:1.25;color:#fff}
+#qtext{white-space:pre-line;font-family:var(--display);font-size:clamp(1.3rem,3.8vw,1.9rem);margin:.4em 0 .5em;line-height:1.25;color:#fff}
 #qform{display:flex;gap:8px;flex-wrap:wrap}
 #qin{flex:1;min-width:120px;font:800 1.3rem var(--body);padding:.4em .6em;border:2px solid var(--gold);border-radius:12px;background:#0d1226;color:#fff;-webkit-user-select:text;user-select:text}
 #qfb{margin:.6em 0 0;line-height:1.4;font-size:1rem;font-weight:500}
@@ -236,6 +236,6 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
   <div id="fade"></div>
 </div>
 <script>addEventListener('error',function(e){if(window.READY)return;var m=document.getElementById('bootmsg');if(m)m.textContent=window.NOGL?m.textContent:/WebGL/i.test(e.message||'')?'This browser could not start 3D graphics. Quit the browser fully, open it again and try once more.':'Something went wrong while loading: '+(e.message||'unknown error');});</script>
-<script type="module" src="game.js?v=1797597854"></script>
+<script type="module" src="game.js?v=1797608586"></script>
 </body>
 </html>
