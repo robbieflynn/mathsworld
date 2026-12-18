@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>MathsWorld</title>
 <meta name="claude:search" content="MathsWorld is a 3D fantasy maths adventure game for Years 7 to 9. Choose a hero, explore a wide open world of rivers, forests and mountains, push back a grey murk called the Gloom, and battle Gloom creatures by casting spells with typed maths answers. A bright storybook diorama look with animated characters, a rebuildable keep and saved progress.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -236,7 +236,12 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
   <div id="fade"></div>
 </div>
 <script>addEventListener('error',function(e){if(window.READY)return;var m=document.getElementById('bootmsg');if(m)m.textContent=window.NOGL?m.textContent:/WebGL/i.test(e.message||'')?'This browser could not start 3D graphics. Quit the browser fully, open it again and try once more.':'Something went wrong while loading: '+(e.message||'unknown error');});</script>
-<script type="module" src="game.js?v=1797615515"></script>
+<style>html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;overscroll-behavior:none}</style>
+<script>/* tablets: the page itself must never zoom (a pinch or a double tap used to leave it stuck zoomed in with the controls off screen) */
+for(const e of['gesturestart','gesturechange','gestureend'])document.addEventListener(e,ev=>ev.preventDefault(),{passive:false});
+document.addEventListener('touchmove',ev=>{if(ev.touches.length>1&&ev.target.id!=='cv')ev.preventDefault();},{passive:false});
+{let last=0;document.addEventListener('touchend',ev=>{const n=Date.now(),t=ev.target;if(n-last<320&&!(t.closest&&t.closest('button,input,select,a,#joy')))ev.preventDefault();last=n;},{passive:false});}</script>
+<script type="module" src="game.js?v=1797624129"></script>
 <script>/* the public host lets browsers keep this page for ten minutes: if a newer build is out, fetch it and reload once */
 (async()=>{try{if(!/github\.io$/.test(location.hostname))return;const v=t=>+((/game\.js\?v=(\d+)/.exec(t)||[])[1]||0),me=v(document.documentElement.innerHTML);if(!me)return;const now=v(await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()));if(now>me&&sessionStorage.getItem('mw-upd')!==String(now)){sessionStorage.setItem('mw-upd',String(now));await fetch(location.href,{cache:'reload'});location.reload();}}catch(e){}})();</script>
 </body>
