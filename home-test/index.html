@@ -169,6 +169,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
     <div class="pn cpanel">
       <h2 id="ctitle">Make your Pi</h2>
       <div class="opts"><span class="opts" id="cg"></span><button id="crand">Surprise me</button></div>
+      <div><label>Pi grows up as you play. See each age</label><div class="opts" id="cgrow"></div></div>
       <div class="opts ctabs" id="ctabs"></div>
       <div id="cpFace" class="cpage">
         <div><label>Skin</label><div class="opts" id="ctone"></div></div>
@@ -182,12 +183,10 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
         <div><label>Hair colour</label><div class="opts" id="chc"></div></div>
       </div>
       <div id="cpClothes" class="cpage" hidden>
-        <div><label>Outfit</label><div class="opts" id="cbody"></div></div>
-        <div><label>Outfit colour</label><div class="opts" id="chue"></div></div>
+        <div><label>Colour of the clothes</label><div class="opts" id="chue"></div></div>
         <div><label>On the head</label><div class="opts" id="chatk"></div></div>
         <div><label>Cape</label><div class="opts" id="ccape"></div></div>
       </div>
-      <div><label>Pi grows up as you play. Take a look</label><div class="opts" id="cgrow"></div></div>
       <div id="cyearRow"><label>Your school year (sets how hard the maths is)</label><div class="opts" id="cyear"></div></div>
       <button id="cgo" style="font-size:1.25rem;position:sticky;bottom:0;flex:none">Begin the adventure</button>
     </div>
@@ -237,6 +236,6 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
   <div id="fade"></div>
 </div>
 <script>addEventListener('error',function(e){if(window.READY)return;var m=document.getElementById('bootmsg');if(m)m.textContent=window.NOGL?m.textContent:/WebGL/i.test(e.message||'')?'This browser could not start 3D graphics. Quit the browser fully, open it again and try once more.':'Something went wrong while loading: '+(e.message||'unknown error');});</script>
-<script type="module" src="game.js?v=1797589348"></script>
+<script type="module" src="game.js?v=1797591122"></script>
 </body>
 </html>
