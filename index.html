@@ -196,7 +196,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 
   <div id="hud" hidden>
     <div id="quest" class="pn"><b><span id="qTitle"></span><i id="arrow"></i></b><span id="qDesc"></span><span id="qMore" hidden></span></div>
-    <div id="tr"><div id="mats" class="pn" title="Building materials"><span id="matN">0 wood · 0 stone · 0 crystal</span></div><div id="light" class="pn" title="Coins">● <span id="lightN">0</span></div><button id="bRide" class="ib" hidden>Ride</button><button id="bBoat" class="ib" hidden>Boat</button><button id="bShop" class="ib ghost">Shop</button><button id="bBook" class="ib ghost">Book</button><button id="bMenu" class="ib ghost">Menu</button></div>
+    <div id="tr"><div id="mats" class="pn" title="Building materials"><span id="matN">0 wood · 0 stone · 0 crystal</span></div><div id="light" class="pn" title="Coins">● <span id="lightN">0</span></div><button id="bHome" class="ib" hidden title="Homestone: travel home (H)">Home</button><button id="bRide" class="ib" hidden>Ride</button><button id="bBoat" class="ib" hidden>Boat</button><button id="bShop" class="ib ghost">Shop</button><button id="bBook" class="ib ghost">Book</button><button id="bMenu" class="ib ghost">Menu</button></div>
     <canvas id="mini" width="170" height="150"></canvas>
     <button id="prompt" hidden></button>
     <div id="joy"><i></i></div>
@@ -236,6 +236,6 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
   <div id="fade"></div>
 </div>
 <script>addEventListener('error',function(e){if(window.READY)return;var m=document.getElementById('bootmsg');if(m)m.textContent=window.NOGL?m.textContent:/WebGL/i.test(e.message||'')?'This browser could not start 3D graphics. Quit the browser fully, open it again and try once more.':'Something went wrong while loading: '+(e.message||'unknown error');});</script>
-<script type="module" src="game.js?v=1797593333"></script>
+<script type="module" src="game.js?v=1797595514"></script>
 </body>
 </html>
