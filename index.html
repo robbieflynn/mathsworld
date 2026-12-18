@@ -71,7 +71,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 #joy i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:var(--gold);box-shadow:0 3px 0 #7a5a10}
 @media (pointer:coarse){#joy{display:block}}
 #bJump{position:absolute;right:22px;bottom:34px;display:none;font-size:1.05rem;padding:.9em 1.1em;border-radius:50%}
-@media (pointer:coarse){#bJump{display:block}}
+@media (pointer:coarse){#bJump{display:block}#bRun{display:block}}#bRun{position:absolute;right:104px;bottom:26px;display:none;font-size:1.05rem;padding:.9em 1.1em;border-radius:50%}#bRun[aria-pressed=true]{background:linear-gradient(#a8fff4,var(--teal))}
 #mini{cursor:pointer}
 #help{left:12px;bottom:12px;font-size:.8rem;font-weight:500;padding:6px 10px;opacity:.9}
 @media (pointer:coarse){#help{display:none}}
@@ -200,8 +200,8 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
     <canvas id="mini" width="170" height="150"></canvas>
     <button id="prompt" hidden></button>
     <div id="joy"><i></i></div>
-    <button id="bJump" class="ib">Jump</button>
-    <div id="help" class="pn">W walk · A D turn · Space jump · E act · Drag to look · Scroll to zoom · M map</div>
+    <button id="bJump" class="ib">Jump</button><button id="bRun" class="ib" aria-pressed="false">Run</button>
+    <div id="help" class="pn">W walk · Shift run · A D turn · Space jump · E act · Drag to look · Scroll to zoom · M map</div>
   </div>
 
   <div id="battle" hidden>
@@ -236,6 +236,6 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
   <div id="fade"></div>
 </div>
 <script>addEventListener('error',function(e){if(window.READY)return;var m=document.getElementById('bootmsg');if(m)m.textContent=window.NOGL?m.textContent:/WebGL/i.test(e.message||'')?'This browser could not start 3D graphics. Quit the browser fully, open it again and try once more.':'Something went wrong while loading: '+(e.message||'unknown error');});</script>
-<script type="module" src="game.js?v=1797591880"></script>
+<script type="module" src="game.js?v=1797593333"></script>
 </body>
 </html>
