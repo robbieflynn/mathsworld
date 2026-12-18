@@ -236,7 +236,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
   <div id="fade"></div>
 </div>
 <script>addEventListener('error',function(e){if(window.READY)return;var m=document.getElementById('bootmsg');if(m)m.textContent=window.NOGL?m.textContent:/WebGL/i.test(e.message||'')?'This browser could not start 3D graphics. Quit the browser fully, open it again and try once more.':'Something went wrong while loading: '+(e.message||'unknown error');});</script>
-<script type="module" src="game.js?v=1797615233"></script>
+<script type="module" src="game.js?v=1797615515"></script>
 <script>/* the public host lets browsers keep this page for ten minutes: if a newer build is out, fetch it and reload once */
 (async()=>{try{if(!/github\.io$/.test(location.hostname))return;const v=t=>+((/game\.js\?v=(\d+)/.exec(t)||[])[1]||0),me=v(document.documentElement.innerHTML);if(!me)return;const now=v(await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()));if(now>me&&sessionStorage.getItem('mw-upd')!==String(now)){sessionStorage.setItem('mw-upd',String(now));await fetch(location.href,{cache:'reload'});location.reload();}}catch(e){}})();</script>
 </body>
