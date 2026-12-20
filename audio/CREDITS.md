@@ -35,3 +35,4 @@ All from OpenGameArt.org, fetched from the zuujis-cc0 mirrors on GitHub.
 - Coin pickups and the hurt thud: StarNinjas, "12 Coin Sound Effects" and "10 Impact/Shield Blocks".
 - Shield and dissolve: "Magic Spell SFX". Mend: "Cure Magic". Right-answer bell: "Bell dings/chimes".
 - Chest: "open chest SFX". Great dragon roar: "CC0 Deep Monster Roar". Wings: "Large Wings Flap". Fire: "Fireball" by Julien Matthey. Anvil: "Hammer on Anvil".
+- a_nature.mp3 (birdsong while exploring): "Ambient Bird Sounds" by isaiah658.
