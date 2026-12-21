@@ -247,7 +247,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 for(const e of['gesturestart','gesturechange','gestureend'])document.addEventListener(e,ev=>ev.preventDefault(),{passive:false});
 document.addEventListener('touchmove',ev=>{if(ev.touches.length>1&&ev.target.id!=='cv')ev.preventDefault();},{passive:false});
 {let last=0;document.addEventListener('touchend',ev=>{const n=Date.now(),t=ev.target;if(n-last<320&&!(t.closest&&t.closest('button,input,select,a,#joy')))ev.preventDefault();last=n;},{passive:false});}</script>
-<script type="module" src="game.js?v=1797873463"></script>
+<script type="module" src="game.js?v=1797874338"></script>
 <script>/* the public host lets browsers keep this page for ten minutes: if a newer build is out, fetch it and reload once */
 (async()=>{try{if(!/github\.io$/.test(location.hostname))return;const v=t=>+((/game\.js\?v=(\d+)/.exec(t)||[])[1]||0),me=v(document.documentElement.innerHTML);if(!me)return;const now=v(await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()));if(now>me&&sessionStorage.getItem('mw-upd')!==String(now)){sessionStorage.setItem('mw-upd',String(now));await fetch(location.href,{cache:'reload'});location.reload();}}catch(e){}})();</script>
 </body>
