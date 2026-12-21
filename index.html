@@ -71,7 +71,8 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 #joy i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:var(--gold);box-shadow:0 3px 0 #7a5a10}
 @media (pointer:coarse){#joy{display:block}}
 #bJump{position:absolute;right:22px;bottom:34px;display:none;font-size:1.05rem;padding:.9em 1.1em;border-radius:50%}
-@media (pointer:coarse){#bJump{display:block}#bRun{display:block}}#bRun{position:absolute;right:104px;bottom:26px;display:none;font-size:1.05rem;padding:.9em 1.1em;border-radius:50%}#bRun[aria-pressed=true]{background:linear-gradient(#a8fff4,var(--teal))}
+@media (pointer:coarse){#bJump{display:block}}#bRun{position:absolute;right:104px;bottom:26px;display:none;font-size:1.05rem;padding:.9em 1.1em;border-radius:50%}
+@media (pointer:coarse){#bRun{display:block}}#bRun[aria-pressed=true]{background:linear-gradient(#a8fff4,var(--teal))}
 #mini{cursor:pointer}
 #help{left:12px;bottom:12px;font-size:.8rem;font-weight:500;padding:6px 10px;opacity:.9}
 @media (pointer:coarse){#help{display:none}}
@@ -247,7 +248,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 for(const e of['gesturestart','gesturechange','gestureend'])document.addEventListener(e,ev=>ev.preventDefault(),{passive:false});
 document.addEventListener('touchmove',ev=>{if(ev.touches.length>1&&ev.target.id!=='cv')ev.preventDefault();},{passive:false});
 {let last=0;document.addEventListener('touchend',ev=>{const n=Date.now(),t=ev.target;if(n-last<320&&!(t.closest&&t.closest('button,input,select,a,#joy')))ev.preventDefault();last=n;},{passive:false});}</script>
-<script type="module" src="game.js?v=1797876383"></script>
+<script type="module" src="game.js?v=1797877448"></script>
 <script>/* the public host lets browsers keep this page for ten minutes: if a newer build is out, fetch it and reload once */
 (async()=>{try{if(!/github\.io$/.test(location.hostname))return;const v=t=>+((/game\.js\?v=(\d+)/.exec(t)||[])[1]||0),me=v(document.documentElement.innerHTML);if(!me)return;const now=v(await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()));if(now>me&&sessionStorage.getItem('mw-upd')!==String(now)){sessionStorage.setItem('mw-upd',String(now));await fetch(location.href,{cache:'reload'});location.reload();}}catch(e){}})();</script>
 </body>
