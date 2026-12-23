@@ -93,6 +93,19 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 @media (max-height:640px){#qart svg{max-height:104px}}
 #qtext{white-space:pre-line;font-family:var(--display);font-size:clamp(1.3rem,3.8vw,1.9rem);margin:.4em 0 .5em;line-height:1.25;color:#fff}
 #qform{display:flex;gap:8px;flex-wrap:wrap}
+/* questions from the website bank (try-out, ?bank=1): running text, tables, diagrams on a white card, tap answers, worked solution */
+#qcard{max-height:calc(100% - 20px);overflow-y:auto}
+#qtext.site{white-space:normal;font-family:var(--body);font-weight:600;font-size:clamp(1.05rem,2.7vw,1.3rem);line-height:1.42}
+#qtext.site table,.qsol table{border-collapse:collapse;margin:.5em auto;font-size:.92em}#qtext.site td,#qtext.site th,.qsol td,.qsol th{border:1px solid rgba(255,255,255,.5);padding:.22em .6em;text-align:center}#qtext.site th,.qsol th{background:rgba(255,255,255,.1)}
+#qtext.site ul{margin:.3em 0 .3em 1.2em;padding:0}
+.qdisp{display:block;text-align:center;margin:.4em 0}
+.qsvg{background:#fff;border-radius:12px;padding:8px 10px;max-width:100%;width:fit-content;margin:.5em auto 0;display:flex;justify-content:center}.qsvg svg{max-height:none;max-width:100%;height:auto;margin:0}
+#qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;flex:1 1 100%}#qopts[hidden]{display:none}
+.qopt{font:700 1.08rem var(--body);padding:.55em .7em;border-radius:12px;border:2px solid var(--gold);background:#0d1226;color:#fff;cursor:pointer;min-height:48px}.qopt:hover:not(:disabled){background:#1b2550}.qopt.no{border-color:var(--bad);opacity:.5;text-decoration:line-through}.qopt.yes{border-color:#49c98a;background:#14402c}.qopt:disabled{cursor:default}.qopt svg,#qfb b svg{background:#fff;border-radius:8px;max-width:100%;height:auto;vertical-align:middle}#qfb b svg{width:90px!important}
+#qpre,#qpost{align-self:center;font-weight:700;font-size:1.1rem}#qpre[hidden],#qpost[hidden]{display:none}
+#qhow{font-size:.84rem;opacity:.8;margin:.4em 0 0}#qhow[hidden]{display:none}
+.qsol{margin-top:.5em;padding:.5em .7em;background:rgba(243,193,75,.14);border-left:4px solid var(--gold);border-radius:8px;font-size:.95rem}.qsol>div{margin:.25em 0}.qsol .qwork{display:block}
+
 #qin{flex:1;min-width:120px;font:800 1.3rem var(--body);padding:.4em .6em;border:2px solid var(--gold);border-radius:12px;background:#0d1226;color:#fff;-webkit-user-select:text;user-select:text}
 #qfb{margin:.6em 0 0;line-height:1.4;font-size:1rem;font-weight:500}
 #qfb .fz{color:var(--bad);font-weight:800}
@@ -147,6 +160,9 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 #banner small{display:block;font-family:var(--body);font-weight:800;font-size:.45em;color:var(--gold);text-shadow:0 2px 6px #000;letter-spacing:.1em}
 #toast{position:absolute;left:50%;top:76px;transform:translateX(-50%);padding:8px 16px;background:rgba(20,26,51,.92);border:2px solid var(--teal);border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90%;text-align:center}
 #toast.on{opacity:1}
+/* a message never lies over the goal box at the top left */
+@media (min-width:1101px){#toast{max-width:calc(100% - 780px);border-radius:22px}}@media (min-width:641px) and (max-width:1100px){#toast{top:190px;border-radius:22px}}
+/* tablets and small laptops: the goal box sits under the row of buttons, not behind it */@media (min-width:641px) and (max-width:1300px){#quest{top:62px}#tr .pn,#tr .ib{white-space:nowrap}}@media (min-width:641px) and (max-width:900px){#tr{gap:4px}#tr .ib{font-size:.8rem;padding:.4em .6em}#mats{font-size:.7rem;padding:5px 7px}#light{font-size:.9rem;padding:4px 8px}#tr #hearts,#tr .pn{letter-spacing:-.02em}}
 @media (max-width:640px){#toast{top:auto;bottom:170px;border-radius:16px;width:86%}#quest{max-width:calc(100% - 226px);font-size:.85rem}}
 .ft{position:absolute;font-family:var(--display);font-size:2rem;color:#fff;text-shadow:0 2px 0 #24306a,0 0 14px currentColor;pointer-events:none;animation:ft 1.3s ease-out forwards;transform:translate(-50%,-50%)}
 @keyframes ft{0%{opacity:0;margin-top:10px}15%{opacity:1}100%{opacity:0;margin-top:-70px}}
@@ -208,7 +224,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
     <button id="prompt" hidden></button>
     <div id="joy"><i></i></div>
     <button id="bJump" class="ib">Jump</button><button id="bRun" class="ib" aria-pressed="false">Run</button>
-    <div id="help" class="pn">W walk · Shift run · A D turn · Space jump · E act · Drag to look · Scroll to zoom · M map</div>
+    <div id="help" class="pn">W move · A D turn · Space jump · E act · Drag to look · Scroll to zoom · M map</div>
   </div>
 
   <div id="battle" hidden>
@@ -221,7 +237,8 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
     <span id="qtag"></span><span id="qpips"></span>
     <div id="qart"></div>
     <div id="qtext"></div>
-    <form id="qform"><div id="qdial" hidden><button type="button" id="qminus" class="ghost" aria-label="One degree less">−</button><input type="range" id="qrange" min="0" max="180" step="1" value="90" aria-label="Beam angle"><button type="button" id="qplus" class="ghost" aria-label="One degree more">+</button><b id="qval">90°</b></div><input id="qin" autocomplete="off" inputmode="text" aria-label="Your answer"><button id="qgo">Cast</button></form>
+    <form id="qform"><div id="qdial" hidden><button type="button" id="qminus" class="ghost" aria-label="One degree less">−</button><input type="range" id="qrange" min="0" max="180" step="1" value="90" aria-label="Beam angle"><button type="button" id="qplus" class="ghost" aria-label="One degree more">+</button><b id="qval">90°</b></div><div id="qopts" hidden></div><span id="qpre" hidden></span><input id="qin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"><span id="qpost" hidden></span><button id="qgo">Cast</button></form>
+    <p id="qhow" hidden></p>
     <p id="qfb"></p>
     <footer><span>No timer. Take as long as you need.</span><button id="qcancel" class="ghost" type="button">Step back</button></footer>
   </div>
@@ -248,7 +265,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 for(const e of['gesturestart','gesturechange','gestureend'])document.addEventListener(e,ev=>ev.preventDefault(),{passive:false});
 document.addEventListener('touchmove',ev=>{if(ev.touches.length>1&&ev.target.id!=='cv')ev.preventDefault();},{passive:false});
 {let last=0;document.addEventListener('touchend',ev=>{const n=Date.now(),t=ev.target;if(n-last<320&&!(t.closest&&t.closest('button,input,select,a,#joy')))ev.preventDefault();last=n;},{passive:false});}</script>
-<script>window.MW_ASSETS='../assets/';window.MW_AUDIO='../audio/';</script><script type="module" src="br.js?v=1797982517"></script>
+<script>window.MW_ASSETS='../assets/';window.MW_AUDIO='../audio/';</script><script type="module" src="br.js?v=1798022929"></script>
 <script>/* the public host lets browsers keep this page for ten minutes: if a newer build is out, fetch it and reload once */
 (async()=>{try{if(!/github\.io$/.test(location.hostname))return;const v=t=>+((/game\.js\?v=(\d+)/.exec(t)||[])[1]||0),me=v(document.documentElement.innerHTML);if(!me)return;const now=v(await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()));if(now>me&&sessionStorage.getItem('mw-upd')!==String(now)){sessionStorage.setItem('mw-upd',String(now));await fetch(location.href,{cache:'reload'});/* never reload under a player (Rob 2026-12-21: the game reloaded mid-play): only while the title screen is still up; otherwise a small note, and the new build comes at the next visit */const playing=()=>{const t=document.getElementById('title');return !!(window.MW&&window.MW.mode&&window.MW.mode!=='title')||!!(t&&t.hidden);};if(!playing())location.reload();else{const n=document.createElement('div');n.textContent='A new version is ready. You will get it next time you open the game.';n.style.cssText='position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:50;background:#1d2340;color:#fff;font:600 13px sans-serif;padding:6px 12px;border-radius:10px;opacity:.92;pointer-events:none';document.body.append(n);setTimeout(()=>n.remove(),9000);}}}catch(e){}})();</script>
 </body>
