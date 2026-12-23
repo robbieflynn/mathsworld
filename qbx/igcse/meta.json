@@ -1,0 +1,20 @@
+{
+ "course": "IGCSE",
+ "paid": false,
+ "website_questions": 2409,
+ "game_questions": 3561,
+ "by_topic": {
+  "number": 532,
+  "percent": 402,
+  "algebra": 1032,
+  "angles": 615,
+  "shape": 229,
+  "chance": 751
+ },
+ "kinds": {
+  "choice": 3561
+ },
+ "left_out": {
+  "written, drawn or proof part": 442
+ }
+}

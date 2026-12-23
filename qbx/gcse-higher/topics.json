@@ -1,0 +1,684 @@
+[
+{
+"main": "Topic 4 - Geometry and measures",
+"sub": "Angles, parallel lines and polygons",
+"topic": "angles",
+"n": [
+11,
+4,
+1,
+0
+]
+},
+{
+"main": "Topic 3 - Ratio, proportion and rates of change",
+"sub": "Compound measures",
+"topic": "percent",
+"n": [
+14,
+9,
+1,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Simultaneous equations - linear",
+"topic": "algebra",
+"n": [
+1,
+1,
+0,
+0
+]
+},
+{
+"main": "Topic 5 - Probability",
+"sub": "Relative frequency",
+"topic": "chance",
+"n": [
+2,
+4,
+0,
+0
+]
+},
+{
+"main": "Topic 4 - Geometry and measures",
+"sub": "Exact trig values",
+"topic": "angles",
+"n": [
+2,
+3,
+0,
+0
+]
+},
+{
+"main": "Topic 1 - Number",
+"sub": "Standard form",
+"topic": "number",
+"n": [
+24,
+14,
+2,
+0
+]
+},
+{
+"main": "Topic 3 - Ratio, proportion and rates of change",
+"sub": "Ratio and proportion",
+"topic": "percent",
+"n": [
+23,
+11,
+6,
+0
+]
+},
+{
+"main": "Topic 1 - Number",
+"sub": "Indices",
+"topic": "number",
+"n": [
+18,
+32,
+11,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Algebraic fractions",
+"topic": "percent",
+"n": [
+0,
+11,
+9,
+0
+]
+},
+{
+"main": "Topic 4 - Geometry and measures",
+"sub": "Volume and surface area",
+"topic": "shape",
+"n": [
+5,
+10,
+15,
+0
+]
+},
+{
+"main": "Topic 1 - Number",
+"sub": "Surds",
+"topic": "number",
+"n": [
+0,
+1,
+14,
+0
+]
+},
+{
+"main": "Topic 5 - Probability",
+"sub": "Probability",
+"topic": "chance",
+"n": [
+12,
+6,
+24,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Coordinate geometry",
+"topic": "algebra",
+"n": [
+9,
+7,
+9,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Changing the subject",
+"topic": "algebra",
+"n": [
+5,
+4,
+3,
+0
+]
+},
+{
+"main": "Topic 6 - Statistics",
+"sub": "Charts and frequency polygons",
+"topic": "chance",
+"n": [
+5,
+1,
+0,
+0
+]
+},
+{
+"main": "Topic 3 - Ratio, proportion and rates of change",
+"sub": "Distance-time and speed-time graphs",
+"topic": "percent",
+"n": [
+2,
+5,
+16,
+0
+]
+},
+{
+"main": "Topic 3 - Ratio, proportion and rates of change",
+"sub": "Growth and decay",
+"topic": "percent",
+"n": [
+6,
+18,
+3,
+0
+]
+},
+{
+"main": "Topic 4 - Geometry and measures",
+"sub": "Circles, arcs and sectors",
+"topic": "shape",
+"n": [
+6,
+9,
+7,
+0
+]
+},
+{
+"main": "Topic 4 - Geometry and measures",
+"sub": "Bearings",
+"topic": "angles",
+"n": [
+1,
+3,
+1,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Gradients and areas under graphs",
+"topic": "algebra",
+"n": [
+0,
+4,
+4,
+0
+]
+},
+{
+"main": "Topic 5 - Probability",
+"sub": "Tree diagrams",
+"topic": "chance",
+"n": [
+4,
+10,
+3,
+0
+]
+},
+{
+"main": "Topic 1 - Number",
+"sub": "Estimation and rounding",
+"topic": "number",
+"n": [
+14,
+11,
+1,
+0
+]
+},
+{
+"main": "Topic 4 - Geometry and measures",
+"sub": "Similar shapes",
+"topic": "angles",
+"n": [
+4,
+11,
+11,
+0
+]
+},
+{
+"main": "Topic 3 - Ratio, proportion and rates of change",
+"sub": "Direct and inverse proportion",
+"topic": "percent",
+"n": [
+5,
+14,
+6,
+0
+]
+},
+{
+"main": "Topic 6 - Statistics",
+"sub": "Histograms",
+"topic": "chance",
+"n": [
+0,
+5,
+13,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Other sequences",
+"topic": "algebra",
+"n": [
+1,
+3,
+12,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Functions",
+"topic": "algebra",
+"n": [
+0,
+6,
+22,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Quadratic equations",
+"topic": "algebra",
+"n": [
+0,
+3,
+5,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Iteration",
+"topic": "percent",
+"n": [
+0,
+0,
+9,
+0
+]
+},
+{
+"main": "Topic 1 - Number",
+"sub": "Upper and lower bounds",
+"topic": "number",
+"n": [
+10,
+6,
+11,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Equation of a circle and tangents",
+"topic": "algebra",
+"n": [
+0,
+0,
+11,
+0
+]
+},
+{
+"main": "Topic 6 - Statistics",
+"sub": "Scatter graphs",
+"topic": "chance",
+"n": [
+11,
+0,
+0,
+0
+]
+},
+{
+"main": "Topic 6 - Statistics",
+"sub": "Statistical measures",
+"topic": "chance",
+"n": [
+11,
+2,
+0,
+0
+]
+},
+{
+"main": "Topic 4 - Geometry and measures",
+"sub": "Trapezia and parallelograms",
+"topic": "shape",
+"n": [
+1,
+1,
+1,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Factorising quadratics",
+"topic": "algebra",
+"n": [
+1,
+4,
+4,
+0
+]
+},
+{
+"main": "Topic 4 - Geometry and measures",
+"sub": "Right-angled trigonometry",
+"topic": "angles",
+"n": [
+9,
+8,
+1,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Completing the square",
+"topic": "algebra",
+"n": [
+0,
+2,
+11,
+0
+]
+},
+{
+"main": "Topic 1 - Number",
+"sub": "Counting and the product rule",
+"topic": "number",
+"n": [
+0,
+13,
+3,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Transformations of graphs",
+"topic": "algebra",
+"n": [
+0,
+1,
+8,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Basic algebra",
+"topic": "algebra",
+"n": [
+20,
+0,
+0,
+0
+]
+},
+{
+"main": "Topic 1 - Number",
+"sub": "Fractions",
+"topic": "percent",
+"n": [
+19,
+1,
+0,
+0
+]
+},
+{
+"main": "Topic 5 - Probability",
+"sub": "Sets and Venn diagrams",
+"topic": "chance",
+"n": [
+10,
+0,
+5,
+0
+]
+},
+{
+"main": "Topic 6 - Statistics",
+"sub": "Cumulative frequency graphs",
+"topic": "chance",
+"n": [
+0,
+25,
+0,
+0
+]
+},
+{
+"main": "Topic 4 - Geometry and measures",
+"sub": "Vectors",
+"topic": "angles",
+"n": [
+0,
+0,
+10,
+0
+]
+},
+{
+"main": "Topic 4 - Geometry and measures",
+"sub": "Non-right-angled trigonometry",
+"topic": "angles",
+"n": [
+0,
+5,
+17,
+0
+]
+},
+{
+"main": "Topic 1 - Number",
+"sub": "HCF and LCM",
+"topic": "number",
+"n": [
+24,
+1,
+1,
+0
+]
+},
+{
+"main": "Topic 4 - Geometry and measures",
+"sub": "Pythagoras' theorem",
+"topic": "angles",
+"n": [
+6,
+2,
+1,
+0
+]
+},
+{
+"main": "Topic 3 - Ratio, proportion and rates of change",
+"sub": "Percentages",
+"topic": "percent",
+"n": [
+13,
+14,
+0,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Expanding three brackets",
+"topic": "algebra",
+"n": [
+0,
+9,
+1,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Graphs",
+"topic": "algebra",
+"n": [
+24,
+4,
+5,
+0
+]
+},
+{
+"main": "Topic 3 - Ratio, proportion and rates of change",
+"sub": "Speed, distance, time",
+"topic": "percent",
+"n": [
+6,
+2,
+0,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Linear equations",
+"topic": "algebra",
+"n": [
+8,
+5,
+1,
+0
+]
+},
+{
+"main": "Topic 4 - Geometry and measures",
+"sub": "Circle properties",
+"topic": "angles",
+"n": [
+0,
+6,
+8,
+0
+]
+},
+{
+"main": "Topic 6 - Statistics",
+"sub": "Sampling",
+"topic": "chance",
+"n": [
+2,
+5,
+2,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Trig graphs",
+"topic": "algebra",
+"n": [
+0,
+0,
+4,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Quadratic inequalities",
+"topic": "algebra",
+"n": [
+0,
+0,
+6,
+0
+]
+},
+{
+"main": "Topic 4 - Geometry and measures",
+"sub": "Plans and elevations",
+"topic": "shape",
+"n": [
+1,
+0,
+0,
+0
+]
+},
+{
+"main": "Topic 4 - Geometry and measures",
+"sub": "3D trigonometry",
+"topic": "angles",
+"n": [
+0,
+1,
+9,
+0
+]
+},
+{
+"main": "Topic 4 - Geometry and measures",
+"sub": "Transformations",
+"topic": "angles",
+"n": [
+0,
+1,
+1,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Linear inequalities",
+"topic": "algebra",
+"n": [
+6,
+4,
+0,
+0
+]
+},
+{
+"main": "Topic 1 - Number",
+"sub": "Recurring decimals",
+"topic": "percent",
+"n": [
+0,
+2,
+2,
+0
+]
+},
+{
+"main": "Topic 2 - Algebra",
+"sub": "Arithmetic sequences",
+"topic": "algebra",
+"n": [
+3,
+0,
+2,
+0
+]
+}
+]

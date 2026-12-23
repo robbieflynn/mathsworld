@@ -1,0 +1,27 @@
+{
+ "course": "GCSE Higher",
+ "paid": false,
+ "website_questions": 1195,
+ "game_questions": 1036,
+ "by_topic": {
+  "number": 211,
+  "percent": 227,
+  "algebra": 243,
+  "angles": 137,
+  "shape": 56,
+  "chance": 162
+ },
+ "kinds": {
+  "expr": 220,
+  "num": 630,
+  "ineq": 32,
+  "ratio": 26,
+  "eqn": 47,
+  "list": 47,
+  "coord": 34
+ },
+ "left_out": {
+  "answer cannot be typed and has no options yet": 171,
+  "written, drawn or proof part": 445
+ }
+}

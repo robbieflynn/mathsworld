@@ -1,0 +1,596 @@
+[
+{
+"main": "Geometry and trigonometry",
+"sub": "Angles, parallel lines and polygons",
+"topic": "angles",
+"n": [
+52,
+12,
+2,
+0
+]
+},
+{
+"main": "Equations, formulae and identities",
+"sub": "Basic algebra",
+"topic": "algebra",
+"n": [
+187,
+9,
+0,
+0
+]
+},
+{
+"main": "Statistics and probability",
+"sub": "Relative frequency",
+"topic": "chance",
+"n": [
+57,
+1,
+0,
+0
+]
+},
+{
+"main": "Vectors and transformation geometry",
+"sub": "Transformations",
+"topic": "angles",
+"n": [
+29,
+3,
+0,
+0
+]
+},
+{
+"main": "Numbers and the number system",
+"sub": "Ratio and proportion",
+"topic": "percent",
+"n": [
+86,
+3,
+0,
+0
+]
+},
+{
+"main": "Numbers and the number system",
+"sub": "Sets and Venn diagrams",
+"topic": "chance",
+"n": [
+82,
+46,
+31,
+0
+]
+},
+{
+"main": "Numbers and the number system",
+"sub": "Percentages",
+"topic": "percent",
+"n": [
+132,
+28,
+1,
+0
+]
+},
+{
+"main": "Statistics and probability",
+"sub": "Cumulative frequency graphs",
+"topic": "chance",
+"n": [
+19,
+112,
+0,
+0
+]
+},
+{
+"main": "Geometry and trigonometry",
+"sub": "Similar shapes",
+"topic": "angles",
+"n": [
+23,
+61,
+20,
+0
+]
+},
+{
+"main": "Equations, formulae and identities",
+"sub": "Linear equations",
+"topic": "algebra",
+"n": [
+44,
+18,
+2,
+0
+]
+},
+{
+"main": "Numbers and the number system",
+"sub": "Upper and lower bounds",
+"topic": "number",
+"n": [
+14,
+15,
+31,
+0
+]
+},
+{
+"main": "Geometry and trigonometry",
+"sub": "Circles, arcs and sectors",
+"topic": "shape",
+"n": [
+32,
+15,
+23,
+0
+]
+},
+{
+"main": "Geometry and trigonometry",
+"sub": "Circle properties",
+"topic": "angles",
+"n": [
+6,
+71,
+28,
+0
+]
+},
+{
+"main": "Statistics and probability",
+"sub": "Probability",
+"topic": "chance",
+"n": [
+19,
+38,
+38,
+0
+]
+},
+{
+"main": "Geometry and trigonometry",
+"sub": "Right-angled trigonometry",
+"topic": "angles",
+"n": [
+72,
+26,
+3,
+0
+]
+},
+{
+"main": "Equations, formulae and identities",
+"sub": "Direct and inverse proportion",
+"topic": "percent",
+"n": [
+0,
+48,
+18,
+0
+]
+},
+{
+"main": "Numbers and the number system",
+"sub": "Standard form",
+"topic": "number",
+"n": [
+83,
+45,
+1,
+0
+]
+},
+{
+"main": "Sequences, functions and graphs",
+"sub": "Calculus - optimisation",
+"topic": "algebra",
+"n": [
+0,
+8,
+5,
+0
+]
+},
+{
+"main": "Equations, formulae and identities",
+"sub": "Simultaneous equations - non-linear",
+"topic": "algebra",
+"n": [
+0,
+2,
+34,
+0
+]
+},
+{
+"main": "Geometry and trigonometry",
+"sub": "Volume and surface area",
+"topic": "shape",
+"n": [
+37,
+13,
+32,
+0
+]
+},
+{
+"main": "Geometry and trigonometry",
+"sub": "Speed, distance, time",
+"topic": "shape",
+"n": [
+36,
+2,
+0,
+0
+]
+},
+{
+"main": "Numbers and the number system",
+"sub": "Indices",
+"topic": "number",
+"n": [
+122,
+80,
+29,
+0
+]
+},
+{
+"main": "Geometry and trigonometry",
+"sub": "Trapezia and parallelograms",
+"topic": "shape",
+"n": [
+17,
+9,
+1,
+0
+]
+},
+{
+"main": "Statistics and probability",
+"sub": "Statistical measures",
+"topic": "chance",
+"n": [
+136,
+26,
+0,
+0
+]
+},
+{
+"main": "Numbers and the number system",
+"sub": "HCF and LCM",
+"topic": "number",
+"n": [
+58,
+16,
+0,
+0
+]
+},
+{
+"main": "Equations, formulae and identities",
+"sub": "Linear inequalities",
+"topic": "algebra",
+"n": [
+53,
+8,
+0,
+0
+]
+},
+{
+"main": "Equations, formulae and identities",
+"sub": "Algebraic fractions",
+"topic": "percent",
+"n": [
+0,
+30,
+35,
+0
+]
+},
+{
+"main": "Statistics and probability",
+"sub": "Histograms",
+"topic": "chance",
+"n": [
+0,
+18,
+28,
+0
+]
+},
+{
+"main": "Statistics and probability",
+"sub": "Tree diagrams",
+"topic": "chance",
+"n": [
+0,
+91,
+9,
+0
+]
+},
+{
+"main": "Geometry and trigonometry",
+"sub": "Non-right-angled trigonometry",
+"topic": "angles",
+"n": [
+3,
+18,
+29,
+0
+]
+},
+{
+"main": "Sequences, functions and graphs",
+"sub": "Functions",
+"topic": "algebra",
+"n": [
+0,
+63,
+82,
+0
+]
+},
+{
+"main": "Equations, formulae and identities",
+"sub": "Quadratic equations",
+"topic": "algebra",
+"n": [
+6,
+11,
+13,
+0
+]
+},
+{
+"main": "Geometry and trigonometry",
+"sub": "3D trigonometry",
+"topic": "angles",
+"n": [
+0,
+4,
+38,
+0
+]
+},
+{
+"main": "Numbers and the number system",
+"sub": "Surds",
+"topic": "number",
+"n": [
+0,
+16,
+22,
+0
+]
+},
+{
+"main": "Vectors and transformation geometry",
+"sub": "Vectors",
+"topic": "angles",
+"n": [
+0,
+22,
+71,
+0
+]
+},
+{
+"main": "Equations, formulae and identities",
+"sub": "Changing the subject",
+"topic": "algebra",
+"n": [
+11,
+24,
+7,
+0
+]
+},
+{
+"main": "Sequences, functions and graphs",
+"sub": "Coordinate geometry",
+"topic": "algebra",
+"n": [
+37,
+34,
+31,
+0
+]
+},
+{
+"main": "Equations, formulae and identities",
+"sub": "Quadratic inequalities",
+"topic": "algebra",
+"n": [
+0,
+3,
+8,
+0
+]
+},
+{
+"main": "Sequences, functions and graphs",
+"sub": "Distance-time and speed-time graphs",
+"topic": "percent",
+"n": [
+9,
+0,
+0,
+0
+]
+},
+{
+"main": "Equations, formulae and identities",
+"sub": "Simultaneous equations - linear",
+"topic": "algebra",
+"n": [
+24,
+24,
+0,
+0
+]
+},
+{
+"main": "Sequences, functions and graphs",
+"sub": "Graphs",
+"topic": "algebra",
+"n": [
+11,
+41,
+15,
+0
+]
+},
+{
+"main": "Sequences, functions and graphs",
+"sub": "Calculus - differentiation",
+"topic": "algebra",
+"n": [
+0,
+31,
+26,
+0
+]
+},
+{
+"main": "Numbers and the number system",
+"sub": "Fractions",
+"topic": "percent",
+"n": [
+7,
+1,
+0,
+0
+]
+},
+{
+"main": "Geometry and trigonometry",
+"sub": "Bearings",
+"topic": "angles",
+"n": [
+15,
+2,
+5,
+0
+]
+},
+{
+"main": "Sequences, functions and graphs",
+"sub": "Calculus - kinematics",
+"topic": "algebra",
+"n": [
+0,
+8,
+9,
+0
+]
+},
+{
+"main": "Equations, formulae and identities",
+"sub": "Factorising quadratics",
+"topic": "algebra",
+"n": [
+3,
+13,
+2,
+0
+]
+},
+{
+"main": "Sequences, functions and graphs",
+"sub": "Arithmetic sequences",
+"topic": "algebra",
+"n": [
+21,
+3,
+24,
+0
+]
+},
+{
+"main": "Equations, formulae and identities",
+"sub": "Algebraic proof",
+"topic": "algebra",
+"n": [
+0,
+0,
+1,
+0
+]
+},
+{
+"main": "Sequences, functions and graphs",
+"sub": "Transformations of graphs",
+"topic": "algebra",
+"n": [
+0,
+2,
+39,
+0
+]
+},
+{
+"main": "Geometry and trigonometry",
+"sub": "Compound measures",
+"topic": "shape",
+"n": [
+9,
+3,
+0,
+0
+]
+},
+{
+"main": "Numbers and the number system",
+"sub": "Recurring decimals",
+"topic": "percent",
+"n": [
+0,
+3,
+1,
+0
+]
+},
+{
+"main": "Equations, formulae and identities",
+"sub": "Completing the square",
+"topic": "algebra",
+"n": [
+0,
+2,
+18,
+0
+]
+},
+{
+"main": "Equations, formulae and identities",
+"sub": "Expanding three brackets",
+"topic": "algebra",
+"n": [
+0,
+11,
+0,
+0
+]
+},
+{
+"main": "Sequences, functions and graphs",
+"sub": "Trig graphs",
+"topic": "algebra",
+"n": [
+0,
+0,
+4,
+0
+]
+}
+]
