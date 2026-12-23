@@ -2,26 +2,27 @@
  "course": "GCSE Higher",
  "paid": false,
  "website_questions": 1195,
- "game_questions": 1036,
+ "game_questions": 1205,
  "by_topic": {
-  "number": 211,
-  "percent": 227,
-  "algebra": 243,
-  "angles": 137,
-  "shape": 56,
-  "chance": 162
+  "number": 229,
+  "percent": 272,
+  "algebra": 295,
+  "angles": 163,
+  "shape": 62,
+  "chance": 184
  },
  "kinds": {
   "expr": 220,
   "num": 630,
   "ineq": 32,
   "ratio": 26,
+  "choice": 169,
   "eqn": 47,
   "list": 47,
   "coord": 34
  },
  "left_out": {
-  "answer cannot be typed and has no options yet": 171,
-  "written, drawn or proof part": 445
+  "written, drawn or proof part": 445,
+  "answer cannot be typed and has no options yet": 2
  }
 }
