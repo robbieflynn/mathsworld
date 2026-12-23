@@ -2,25 +2,25 @@
  "years": {
   "1": {
    "total": 5762,
-   "kept": 5585,
+   "kept": 5694,
    "topics": {
     "number": [
-     1343,
-     752,
-     684,
-     530
+     1348,
+     767,
+     710,
+     571
     ],
     "percent": [
      132,
      75,
-     84,
-     62
+     85,
+     64
     ],
     "algebra": [
      169,
      85,
-     93,
-     73
+     97,
+     75
     ],
     "angles": [
      224,
@@ -32,349 +32,349 @@
      283,
      207,
      176,
-     130
+     133
     ],
     "chance": [
      47,
+     35,
      33,
-     31,
-     26
+     32
     ]
    }
   },
   "2": {
    "total": 6494,
-   "kept": 6150,
+   "kept": 6292,
    "topics": {
     "number": [
-     1479,
-     735,
-     727,
-     576
+     1490,
+     752,
+     751,
+     630
     ],
     "percent": [
      212,
      94,
      111,
-     83
+     87
     ],
     "algebra": [
-     164,
-     82,
-     88,
-     68
+     165,
+     91,
+     90,
+     75
     ],
     "angles": [
      249,
-     133,
-     133,
-     108
+     135,
+     135,
+     111
     ],
     "shape": [
      266,
      152,
-     148,
-     112
+     149,
+     114
     ],
     "chance": [
      130,
      108,
-     106,
-     86
+     107,
+     88
     ]
    }
   },
   "3": {
    "total": 6786,
-   "kept": 6239,
+   "kept": 6708,
    "topics": {
     "number": [
-     1287,
-     599,
-     630,
-     489
+     1305,
+     703,
+     712,
+     522
     ],
     "percent": [
-     412,
-     213,
-     217,
-     170
+     418,
+     238,
+     238,
+     180
     ],
     "algebra": [
-     115,
-     58,
-     62,
-     47
+     116,
+     66,
+     68,
+     51
     ],
     "angles": [
-     337,
-     195,
-     192,
-     147
+     348,
+     214,
+     211,
+     159
     ],
     "shape": [
-     284,
-     156,
-     162,
-     126
+     296,
+     181,
+     184,
+     139
     ],
     "chance": [
      122,
-     81,
-     73,
+     89,
+     83,
      65
     ]
    }
   },
   "4": {
    "total": 7986,
-   "kept": 7367,
+   "kept": 7912,
    "topics": {
     "number": [
-     1662,
-     781,
-     819,
-     654
+     1681,
+     877,
+     910,
+     690
     ],
     "percent": [
-     499,
-     300,
-     266,
-     221
+     503,
+     332,
+     302,
+     228
     ],
     "algebra": [
-     67,
-     43,
-     45,
-     42
+     74,
+     54,
+     55,
+     47
     ],
     "angles": [
-     412,
-     243,
-     250,
-     196
+     421,
+     285,
+     287,
+     221
     ],
     "shape": [
-     176,
-     113,
-     110,
-     80
+     183,
+     129,
+     118,
+     90
     ],
     "chance": [
      144,
-     92,
-     89,
-     63
+     106,
+     102,
+     73
     ]
    }
   },
   "5": {
    "total": 8140,
-   "kept": 7330,
+   "kept": 7900,
    "topics": {
     "number": [
-     1047,
-     557,
-     564,
-     437
+     1055,
+     628,
+     620,
+     468
     ],
     "percent": [
-     798,
-     478,
-     421,
-     339
+     811,
+     539,
+     469,
+     364
     ],
     "algebra": [
-     157,
-     90,
-     105,
-     90
+     168,
+     104,
+     122,
+     97
     ],
     "angles": [
-     276,
-     202,
-     179,
-     143
+     280,
+     222,
+     204,
+     155
     ],
     "shape": [
-     366,
-     275,
-     247,
-     189
+     379,
+     315,
+     273,
+     207
     ],
     "chance": [
-     143,
-     87,
-     81,
-     59
+     145,
+     103,
+     98,
+     74
     ]
    }
   },
   "6": {
    "total": 8913,
-   "kept": 8216,
+   "kept": 8755,
    "topics": {
     "number": [
-     944,
-     477,
-     491,
-     383
+     950,
+     541,
+     548,
+     409
     ],
     "percent": [
-     1023,
-     564,
-     519,
-     423
+     1028,
+     620,
+     572,
+     435
     ],
     "algebra": [
-     388,
-     177,
-     200,
-     161
+     391,
+     205,
+     231,
+     176
     ],
     "angles": [
-     311,
-     161,
-     166,
-     130
+     316,
+     184,
+     177,
+     132
     ],
     "shape": [
-     356,
-     244,
-     239,
-     181
+     365,
+     278,
+     266,
+     195
     ],
     "chance": [
-     218,
-     160,
-     166,
-     134
+     224,
+     188,
+     181,
+     143
     ]
    }
   },
   "7": {
    "total": 9432,
-   "kept": 8556,
+   "kept": 9294,
    "topics": {
     "number": [
-     507,
-     255,
-     242,
-     189
+     512,
+     299,
+     266,
+     204
     ],
     "percent": [
-     850,
-     486,
-     435,
-     347
+     853,
+     551,
+     480,
+     389
     ],
     "algebra": [
-     753,
-     382,
-     403,
-     332
+     761,
+     444,
+     462,
+     373
     ],
     "angles": [
-     484,
-     307,
-     293,
-     227
+     485,
+     352,
+     330,
+     254
     ],
     "shape": [
-     229,
-     136,
-     138,
-     113
+     233,
+     165,
+     157,
+     126
     ],
     "chance": [
-     565,
-     302,
-     337,
-     244
+     572,
+     371,
+     373,
+     282
     ]
    }
   },
   "8": {
    "total": 8789,
-   "kept": 7917,
+   "kept": 8638,
    "topics": {
     "number": [
-     275,
-     147,
-     143,
-     115
+     278,
+     178,
+     166,
+     120
     ],
     "percent": [
-     796,
-     427,
-     405,
-     341
+     798,
+     492,
+     453,
+     376
     ],
     "algebra": [
-     945,
-     506,
-     521,
-     418
+     961,
+     589,
+     586,
+     464
     ],
     "angles": [
-     193,
-     135,
-     111,
-     90
+     195,
+     149,
+     126,
+     98
     ],
     "shape": [
-     486,
-     312,
-     299,
-     231
+     490,
+     369,
+     333,
+     263
     ],
     "chance": [
-     345,
-     230,
-     254,
-     192
+     353,
+     281,
+     294,
+     226
     ]
    }
   },
   "9": {
    "total": 8042,
-   "kept": 6991,
+   "kept": 7781,
    "topics": {
     "number": [
-     224,
-     129,
-     111,
-     84
+     242,
+     173,
+     133,
+     114
     ],
     "percent": [
-     461,
-     253,
-     263,
-     220
+     463,
+     296,
+     289,
+     233
     ],
     "algebra": [
-     727,
-     446,
-     414,
-     355
+     742,
+     534,
+     500,
+     391
     ],
     "angles": [
-     532,
-     363,
-     323,
-     263
+     545,
+     439,
+     382,
+     294
     ],
     "shape": [
-     417,
-     240,
-     243,
-     190
+     419,
+     283,
+     265,
+     215
     ],
     "chance": [
-     236,
-     176,
-     183,
-     138
+     239,
+     210,
+     209,
+     171
     ]
    }
   }
@@ -382,70 +382,52 @@
  "left_out": {
   "1": {
    "needs the website's counters or clock": 80,
-   "several answer boxes": 83,
-   "several parts": 13,
    "needs ruler, protractor or paper": 1
   },
   "2": {
-   "several answer boxes": 120,
    "needs the website's counters or clock": 83,
    "written or drawn answer": 127,
-   "several parts": 11,
    "needs ruler, protractor or paper": 1,
    "very large diagram": 2
   },
   "3": {
-   "several answer boxes": 183,
-   "several parts": 142,
    "written or drawn answer": 212,
    "needs ruler, protractor or paper": 1,
    "very large diagram": 7,
    "very long text": 2
   },
   "4": {
-   "several answer boxes": 152,
-   "several parts": 188,
    "written or drawn answer": 269,
    "very large diagram": 5,
    "very long text": 5
   },
   "5": {
-   "several answer boxes": 152,
-   "several parts": 204,
    "written or drawn answer": 362,
    "very large diagram": 6,
-   "needs ruler, protractor or paper": 85,
-   "very long text": 1
+   "needs ruler, protractor or paper": 96,
+   "very long text": 4
   },
   "6": {
-   "several parts": 205,
    "written or drawn answer": 388,
-   "several answer boxes": 99,
    "very large diagram": 1,
    "needs ruler, protractor or paper": 4
   },
   "7": {
-   "several parts": 344,
    "written or drawn answer": 435,
-   "several answer boxes": 39,
-   "very long text": 2,
-   "needs ruler, protractor or paper": 56
+   "very long text": 4,
+   "needs ruler, protractor or paper": 61
   },
   "8": {
-   "several parts": 335,
    "written or drawn answer": 501,
-   "several answer boxes": 32,
    "needs ruler, protractor or paper": 1,
    "very large diagram": 1,
-   "very long text": 2
+   "very long text": 4
   },
   "9": {
-   "several parts": 330,
    "written or drawn answer": 581,
-   "several answer boxes": 125,
    "very large diagram": 8,
-   "very long text": 3,
-   "needs ruler, protractor or paper": 4
+   "very long text": 7,
+   "needs ruler, protractor or paper": 6
   }
  }
 }
