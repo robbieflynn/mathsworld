@@ -2,11 +2,11 @@
  "years": {
   "1": {
    "total": 5762,
-   "kept": 5528,
+   "kept": 5585,
    "topics": {
     "number": [
-     1312,
-     726,
+     1343,
+     752,
      684,
      530
     ],
@@ -44,11 +44,11 @@
   },
   "2": {
    "total": 6494,
-   "kept": 6101,
+   "kept": 6150,
    "topics": {
     "number": [
-     1456,
-     709,
+     1479,
+     735,
      727,
      576
     ],
@@ -86,11 +86,11 @@
   },
   "3": {
    "total": 6786,
-   "kept": 6210,
+   "kept": 6239,
    "topics": {
     "number": [
-     1274,
-     583,
+     1287,
+     599,
      630,
      489
     ],
@@ -212,7 +212,7 @@
   },
   "6": {
    "total": 8913,
-   "kept": 8151,
+   "kept": 8216,
    "topics": {
     "number": [
      944,
@@ -227,10 +227,10 @@
      423
     ],
     "algebra": [
-     349,
-     164,
-     193,
-     155
+     388,
+     177,
+     200,
+     161
     ],
     "angles": [
      311,
@@ -254,7 +254,7 @@
   },
   "7": {
    "total": 9432,
-   "kept": 8181,
+   "kept": 8556,
    "topics": {
     "number": [
      507,
@@ -269,21 +269,21 @@
      347
     ],
     "algebra": [
-     501,
-     330,
-     363,
-     308
+     753,
+     382,
+     403,
+     332
     ],
     "angles": [
-     483,
+     484,
      307,
-     291,
+     293,
      227
     ],
     "shape": [
      229,
-     134,
      136,
+     138,
      113
     ],
     "chance": [
@@ -296,85 +296,85 @@
   },
   "8": {
    "total": 8789,
-   "kept": 7046,
+   "kept": 7917,
    "topics": {
     "number": [
-     201,
-     119,
-     107,
-     91
+     275,
+     147,
+     143,
+     115
     ],
     "percent": [
-     728,
-     394,
-     378,
-     312
+     796,
+     427,
+     405,
+     341
     ],
     "algebra": [
-     698,
-     456,
-     471,
-     400
+     945,
+     506,
+     521,
+     418
     ],
     "angles": [
-     192,
-     133,
-     110,
+     193,
+     135,
+     111,
      90
     ],
     "shape": [
-     381,
-     288,
-     277,
-     219
+     486,
+     312,
+     299,
+     231
     ],
     "chance": [
      345,
-     224,
-     245,
-     187
+     230,
+     254,
+     192
     ]
    }
   },
   "9": {
    "total": 8042,
-   "kept": 5625,
+   "kept": 6991,
    "topics": {
     "number": [
-     218,
-     124,
-     99,
-     79
+     224,
+     129,
+     111,
+     84
     ],
     "percent": [
-     409,
-     217,
-     226,
-     179
+     461,
+     253,
+     263,
+     220
     ],
     "algebra": [
-     469,
-     384,
-     359,
-     332
+     727,
+     446,
+     414,
+     355
     ],
     "angles": [
-     375,
-     249,
-     222,
-     172
+     532,
+     363,
+     323,
+     263
     ],
     "shape": [
-     272,
-     192,
-     188,
-     160
+     417,
+     240,
+     243,
+     190
     ],
     "chance": [
-     230,
-     167,
-     173,
-     130
+     236,
+     176,
+     183,
+     138
     ]
    }
   }
@@ -384,8 +384,7 @@
    "needs the website's counters or clock": 80,
    "several answer boxes": 83,
    "several parts": 13,
-   "needs ruler, protractor or paper": 1,
-   "typed algebra or words": 57
+   "needs ruler, protractor or paper": 1
   },
   "2": {
    "several answer boxes": 120,
@@ -393,8 +392,7 @@
    "written or drawn answer": 127,
    "several parts": 11,
    "needs ruler, protractor or paper": 1,
-   "very large diagram": 2,
-   "typed algebra or words": 49
+   "very large diagram": 2
   },
   "3": {
    "several answer boxes": 183,
@@ -402,7 +400,6 @@
    "written or drawn answer": 212,
    "needs ruler, protractor or paper": 1,
    "very large diagram": 7,
-   "typed algebra or words": 29,
    "very long text": 2
   },
   "4": {
@@ -425,7 +422,6 @@
    "written or drawn answer": 388,
    "several answer boxes": 99,
    "very large diagram": 1,
-   "typed algebra or words": 65,
    "needs ruler, protractor or paper": 4
   },
   "7": {
@@ -433,23 +429,19 @@
    "written or drawn answer": 435,
    "several answer boxes": 39,
    "very long text": 2,
-   "typed algebra or words": 375,
    "needs ruler, protractor or paper": 56
   },
   "8": {
    "several parts": 335,
    "written or drawn answer": 501,
-   "calculator": 476,
    "several answer boxes": 32,
-   "typed algebra or words": 396,
+   "needs ruler, protractor or paper": 1,
    "very large diagram": 1,
    "very long text": 2
   },
   "9": {
    "several parts": 330,
    "written or drawn answer": 581,
-   "typed algebra or words": 476,
-   "calculator": 890,
    "several answer boxes": 125,
    "very large diagram": 8,
    "very long text": 3,
