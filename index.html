@@ -168,6 +168,50 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 @keyframes ft{0%{opacity:0;margin-top:10px}15%{opacity:1}100%{opacity:0;margin-top:-70px}}
 #fade{position:absolute;inset:0;background:#0d1226;opacity:0;pointer-events:none;transition:opacity .45s}
 #fade.on{opacity:1;pointer-events:auto}
+/* ===== phones: src/phone.js puts class "ph" on <html> for a touch screen whose short side is under 540 px, with "phl" held sideways or "php" held upright. iPads and laptops never get these classes, so nothing below changes for them. ===== */
+.ph #quest{padding:6px 10px;cursor:pointer;max-height:calc(100% - 56px);overflow-y:auto}.ph #quest b{font-size:.95rem}.ph #quest span{font-size:.82rem}
+.ph #quest.qmin #qDesc{display:none!important}
+.ph #joy{width:116px;height:116px;left:calc(16px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom))}
+.ph #bJump{right:calc(18px + env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom))}.ph #bRun{right:calc(108px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}
+.ph #prompt{font-size:1rem;max-width:92%;white-space:normal}
+.ph #vtPanel{font-size:13px}
+/* the village builder on a phone: small pieces, the view is moved with two fingers so the view, zoom and move buttons are left out */
+.ph #hTop{left:calc(6px + env(safe-area-inset-left));top:6px;padding:4px 9px;gap:2px 10px;font-size:.72rem}.ph #hTop b{font-size:.95rem}
+.ph #hRight{right:calc(6px + env(safe-area-inset-right));top:6px;gap:5px}.ph #hRight button{font-size:.8rem;padding:.5em .7em}
+.ph #hTools .lv:not(.pn){display:none}
+.ph #hBar{left:calc(6px + env(safe-area-inset-left));right:calc(6px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));padding:6px 8px}
+.ph #hCats{flex-wrap:nowrap;overflow-x:auto;margin-bottom:4px;scrollbar-width:none}.ph #hCats button{flex:none;font-size:.8rem;padding:.4em .7em}
+.ph .hp{width:68px;font-size:.66rem;padding:3px 3px 4px}.ph .hp img{width:40px;height:40px}.ph .hp.lock:after{top:10px}
+.ph #hPieces{padding-bottom:4px;gap:6px;align-items:flex-start}.ph .hp{max-height:84px;overflow:hidden}.ph .hp b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.phl .hp img{width:32px;height:32px}.phl .hp{max-height:80px}.ph #hMats{min-height:0;padding:2px}.ph .hm{min-width:56px;padding:3px 4px 2px}.ph .hm i{height:16px}.ph #hMats em{font-size:.72rem}
+.phl #hTop{max-width:calc(100% - 260px);flex-wrap:nowrap;overflow:hidden;white-space:nowrap}.phl #hTop #hQ{display:none!important}
+.phl #hTools{top:42px;left:calc(6px + env(safe-area-inset-left));width:150px;display:grid;grid-template-columns:1fr 1fr;gap:5px}.phl #hTools button{padding:.42em .1em;font-size:.8rem}.phl #hTools .lv.pn{grid-column:1/3}.phl #hTools .lv button{min-height:30px}
+.phl #vtPanel.inB{top:42px;right:calc(6px + env(safe-area-inset-right));width:230px;max-height:calc(100vh - 200px)}
+.php #hTop{top:48px;max-width:calc(100% - 12px)}/* the code puts the tools under the top bar, which sits one row lower here */.php #hTools{margin-top:40px;left:6px;width:78px}.php #hTools button{padding:.5em .1em;font-size:.82rem}
+.php #vtPanel.inB{top:108px;right:6px;left:auto;width:min(250px,calc(100% - 100px));max-height:calc(100vh - 400px)}
+/* held sideways */
+.phl #tr{top:6px;right:calc(6px + env(safe-area-inset-right));left:calc(6px + env(safe-area-inset-left));justify-content:flex-end;gap:4px;flex-wrap:nowrap;max-width:none}
+.phl #tr .ib{font-size:.76rem;padding:.5em .6em;white-space:nowrap}.phl #mats{position:static;font-size:.68rem;padding:4px 7px;white-space:nowrap}.phl #light{font-size:.9rem;padding:3px 8px;white-space:nowrap}.phl #tr .pn{white-space:nowrap}
+.phl #quest{top:46px;left:calc(6px + env(safe-area-inset-left));max-width:min(300px,42vw);max-height:calc(100% - 190px)}
+.phl #mini{top:46px;right:calc(6px + env(safe-area-inset-right));width:104px;height:92px}
+.phl #bRide,.phl #bBoat{position:static}
+.phl #toast{top:auto;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-width:calc(100% - 330px);border-radius:14px;font-size:.88rem;padding:6px 12px}
+.phl #vtPanel{left:calc(6px + env(safe-area-inset-left));width:min(300px,42vw);max-height:calc(100vh - 190px)}
+.phl #creator{align-items:stretch;justify-content:flex-end;padding:6px calc(6px + env(safe-area-inset-right)) 6px 6px}.phl .cpanel{width:min(380px,50%);max-height:100%;padding:10px 12px;gap:8px}.phl .cpanel h2{font-size:1.2rem}.phl #cgo{font-size:1.05rem!important}
+.phl #foe{left:auto;right:calc(8px + env(safe-area-inset-right));transform:none;top:6px;width:min(380px,calc(100% - 236px));padding:6px 12px}.phl #foe h3{font-size:1rem}.phl #foe small{font-size:.78rem;margin-top:2px}
+.phl #me{left:calc(8px + env(safe-area-inset-left));top:6px;transform:none;white-space:normal;text-align:left;font-size:.78rem;line-height:1.45;padding:5px 9px;max-width:210px}
+.phl #runes{bottom:calc(8px + env(safe-area-inset-bottom));gap:6px;flex-wrap:nowrap;width:calc(100% - 16px)}.phl #runes button{min-width:0;flex:1 1 0;max-width:170px;font-size:1rem;padding:7px 6px}.phl #runes small{font-size:.68rem}
+.phl #title{padding-top:4vh;gap:8px}.phl #title .btns{margin-bottom:12vh}.phl #title .btns button{font-size:1.15rem}.phl .logo{font-size:clamp(2.4rem,9vw,4rem)}.phl #title small{font-size:.7rem}
+@media (max-width:700px){.phl #mats{display:none}}
+.phl #bBuild{left:auto;right:calc(14px + env(safe-area-inset-right));bottom:calc(92px + env(safe-area-inset-bottom));transform:none}
+/* held upright */
+.php #bBuild{left:auto;right:12px;bottom:calc(222px + env(safe-area-inset-bottom));transform:none}
+.php #tr{top:6px;left:6px;right:6px;max-width:none;justify-content:flex-end;flex-wrap:wrap;gap:4px}.php #tr .ib{font-size:.76rem;padding:.5em .6em}
+.php #mats{position:fixed;left:10px;bottom:calc(142px + env(safe-area-inset-bottom))}
+.php #quest{top:80px;left:6px;max-width:calc(100% - 132px)}
+.php #mini{top:80px;right:6px;width:110px;height:97px}
+.php #vtPanel{left:6px;width:calc(100% - 132px)}
+.php #title small{font-size:.7rem;padding:0 8px}
+.php .cpanel{max-height:50%;padding:12px;gap:9px}.php .cpanel h2{font-size:1.25rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -265,7 +309,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 for(const e of['gesturestart','gesturechange','gestureend'])document.addEventListener(e,ev=>ev.preventDefault(),{passive:false});
 document.addEventListener('touchmove',ev=>{if(ev.touches.length>1&&ev.target.id!=='cv')ev.preventDefault();},{passive:false});
 {let last=0;document.addEventListener('touchend',ev=>{const n=Date.now(),t=ev.target;if(n-last<320&&!(t.closest&&t.closest('button,input,select,a,#joy')))ev.preventDefault();last=n;},{passive:false});}</script>
-<script type="module" src="game.js?v=1798034168"></script>
+<script type="module" src="game.js?v=1798034453"></script>
 <script>/* the public host lets browsers keep this page for ten minutes: if a newer build is out, fetch it and reload once */
 (async()=>{try{if(!/github\.io$/.test(location.hostname))return;const v=t=>+((/game\.js\?v=(\d+)/.exec(t)||[])[1]||0),me=v(document.documentElement.innerHTML);if(!me)return;const now=v(await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()));if(now>me&&sessionStorage.getItem('mw-upd')!==String(now)){sessionStorage.setItem('mw-upd',String(now));await fetch(location.href,{cache:'reload'});/* never reload under a player (Rob 2026-12-21: the game reloaded mid-play): only while the title screen is still up; otherwise a small note, and the new build comes at the next visit */const playing=()=>{const t=document.getElementById('title');return !!(window.MW&&window.MW.mode&&window.MW.mode!=='title')||!!(t&&t.hidden);};if(!playing())location.reload();else{const n=document.createElement('div');n.textContent='A new version is ready. You will get it next time you open the game.';n.style.cssText='position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:50;background:#1d2340;color:#fff;font:600 13px sans-serif;padding:6px 12px;border-radius:10px;opacity:.92;pointer-events:none';document.body.append(n);setTimeout(()=>n.remove(),9000);}}}catch(e){}})();</script>
 </body>
