@@ -255,6 +255,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
         <div><label>On the head</label><div class="opts" id="chatk"></div></div>
         <div><label>Cape</label><div class="opts" id="ccape"></div></div>
         <div id="ccloakRow"><label>Cloak</label><div class="opts" id="ccloak"></div></div>
+        <div id="cchampRow" hidden><label>Champion's cape</label><div class="opts" id="cchamp"></div></div>
         <div id="cgemRow"><label>Weapon gem</label><div class="opts" id="cgem"></div></div>
         <p id="cshopNote" style="margin:0;font-size:.9rem;opacity:.85" hidden></p>
       </div>
@@ -313,7 +314,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 for(const e of['gesturestart','gesturechange','gestureend'])document.addEventListener(e,ev=>ev.preventDefault(),{passive:false});
 document.addEventListener('touchmove',ev=>{if(ev.touches.length>1&&ev.target.id!=='cv')ev.preventDefault();},{passive:false});
 {let last=0;document.addEventListener('touchend',ev=>{const n=Date.now(),t=ev.target;if(n-last<320&&!(t.closest&&t.closest('button,input,select,a,#joy')))ev.preventDefault();last=n;},{passive:false});}</script>
-<script type="module" src="game.js?v=1798049148"></script>
+<script type="module" src="game.js?v=1798049747"></script>
 <script>/* the public host lets browsers keep this page for ten minutes: if a newer build is out, fetch it and reload once */
 (async()=>{try{if(!/github\.io$/.test(location.hostname))return;const v=t=>+((/game\.js\?v=(\d+)/.exec(t)||[])[1]||0),me=v(document.documentElement.innerHTML);if(!me)return;const now=v(await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()));if(now>me&&sessionStorage.getItem('mw-upd')!==String(now)){sessionStorage.setItem('mw-upd',String(now));await fetch(location.href,{cache:'reload'});/* never reload under a player (Rob 2026-12-21: the game reloaded mid-play): only while the title screen is still up; otherwise a small note, and the new build comes at the next visit */const playing=()=>{const t=document.getElementById('title');return !!(window.MW&&window.MW.mode&&window.MW.mode!=='title')||!!(t&&t.hidden);};if(!playing())location.reload();else{const n=document.createElement('div');n.textContent='A new version is ready. You will get it next time you open the game.';n.style.cssText='position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:50;background:#1d2340;color:#fff;font:600 13px sans-serif;padding:6px 12px;border-radius:10px;opacity:.92;pointer-events:none';document.body.append(n);setTimeout(()=>n.remove(),9000);}}}catch(e){}})();</script>
 </body>
