@@ -1,0 +1,35 @@
+{
+ "course": "AQA Level 2 Further Maths",
+ "paid": false,
+ "website_questions": 706,
+ "game_questions": 795,
+ "by_topic": {
+  "number": 119,
+  "percent": 130,
+  "algebra": 144,
+  "angles": 130,
+  "shape": 147,
+  "chance": 125
+ },
+ "regions": {
+  "number": "Number, surds and indices",
+  "percent": "Algebra skills",
+  "algebra": "Equations and functions",
+  "angles": "Trigonometry and geometry",
+  "shape": "Coordinate geometry and matrices",
+  "chance": "Calculus and sequences"
+ },
+ "kinds": {
+  "num": 278,
+  "expr": 181,
+  "ratio": 7,
+  "eqn": 53,
+  "list": 30,
+  "choice": 192,
+  "ineq": 23,
+  "coord": 31
+ },
+ "left_out": {
+  "written, drawn or proof part": 161
+ }
+}

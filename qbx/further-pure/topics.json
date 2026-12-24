@@ -1,0 +1,420 @@
+[
+{
+"main": "Topic 3 - Identities and inequalities",
+"sub": "Simultaneous equations",
+"topic": "percent",
+"n": [
+12,
+3,
+1,
+0
+]
+},
+{
+"main": "Topic 5 - Series",
+"sub": "Sigma notation",
+"topic": "number",
+"n": [
+9,
+4,
+2,
+0
+]
+},
+{
+"main": "Topic 7 - Vectors",
+"sub": "Position vectors and geometric proof",
+"topic": "algebra",
+"n": [
+14,
+16,
+31,
+0
+]
+},
+{
+"main": "Topic 3 - Identities and inequalities",
+"sub": "Quadratic inequalities",
+"topic": "percent",
+"n": [
+26,
+0,
+0,
+0
+]
+},
+{
+"main": "Topic 1 - Logarithmic functions and indices",
+"sub": "Logarithms and exponentials",
+"topic": "number",
+"n": [
+13,
+35,
+17,
+0
+]
+},
+{
+"main": "Topic 10 - Trigonometry",
+"sub": "Radians, arcs and sectors",
+"topic": "angles",
+"n": [
+48,
+9,
+4,
+0
+]
+},
+{
+"main": "Topic 10 - Trigonometry",
+"sub": "Triangles",
+"topic": "angles",
+"n": [
+32,
+20,
+3,
+0
+]
+},
+{
+"main": "Topic 8 - Rectangular Cartesian coordinates",
+"sub": "Equations of straight lines",
+"topic": "algebra",
+"n": [
+14,
+27,
+36,
+0
+]
+},
+{
+"main": "Topic 9 - Calculus",
+"sub": "Related rates",
+"topic": "shape",
+"n": [
+11,
+15,
+5,
+0
+]
+},
+{
+"main": "Topic 9 - Calculus",
+"sub": "Volume of revolution",
+"topic": "chance",
+"n": [
+6,
+12,
+14,
+0
+]
+},
+{
+"main": "Topic 9 - Calculus",
+"sub": "Differentiation rules",
+"topic": "shape",
+"n": [
+26,
+13,
+1,
+0
+]
+},
+{
+"main": "Topic 3 - Identities and inequalities",
+"sub": "Factor and remainder theorems",
+"topic": "percent",
+"n": [
+20,
+15,
+22,
+0
+]
+},
+{
+"main": "Topic 3 - Identities and inequalities",
+"sub": "Linear programming",
+"topic": "algebra",
+"n": [
+5,
+4,
+0,
+0
+]
+},
+{
+"main": "Topic 2 - Quadratic functions",
+"sub": "Completing the square",
+"topic": "percent",
+"n": [
+34,
+5,
+17,
+0
+]
+},
+{
+"main": "Topic 2 - Quadratic functions",
+"sub": "The discriminant",
+"topic": "percent",
+"n": [
+14,
+4,
+0,
+0
+]
+},
+{
+"main": "Topic 7 - Vectors",
+"sub": "Vector algebra and components",
+"topic": "algebra",
+"n": [
+16,
+19,
+26,
+0
+]
+},
+{
+"main": "Topic 1 - Logarithmic functions and indices",
+"sub": "Surds",
+"topic": "number",
+"n": [
+8,
+6,
+1,
+0
+]
+},
+{
+"main": "Topic 5 - Series",
+"sub": "Arithmetic series",
+"topic": "number",
+"n": [
+26,
+34,
+6,
+0
+]
+},
+{
+"main": "Topic 9 - Calculus",
+"sub": "Kinematics",
+"topic": "chance",
+"n": [
+30,
+40,
+16,
+0
+]
+},
+{
+"main": "Topic 10 - Trigonometry",
+"sub": "Trigonometric equations",
+"topic": "angles",
+"n": [
+10,
+14,
+9,
+0
+]
+},
+{
+"main": "Topic 2 - Quadratic functions",
+"sub": "Sum and product of roots",
+"topic": "percent",
+"n": [
+6,
+49,
+34,
+0
+]
+},
+{
+"main": "Topic 9 - Calculus",
+"sub": "Integration rules",
+"topic": "chance",
+"n": [
+4,
+6,
+6,
+0
+]
+},
+{
+"main": "Topic 6 - The binomial series",
+"sub": "The binomial series",
+"topic": "number",
+"n": [
+18,
+64,
+45,
+0
+]
+},
+{
+"main": "Topic 2 - Quadratic functions",
+"sub": "Quadratic equations",
+"topic": "percent",
+"n": [
+4,
+4,
+5,
+0
+]
+},
+{
+"main": "Topic 10 - Trigonometry",
+"sub": "3D trigonometry",
+"topic": "angles",
+"n": [
+15,
+18,
+72,
+0
+]
+},
+{
+"main": "Topic 9 - Calculus",
+"sub": "Stationary points",
+"topic": "shape",
+"n": [
+4,
+33,
+17,
+0
+]
+},
+{
+"main": "Topic 4 - Graphs",
+"sub": "Solving equations graphically",
+"topic": "algebra",
+"n": [
+12,
+20,
+2,
+0
+]
+},
+{
+"main": "Topic 10 - Trigonometry",
+"sub": "Trigonometric identities",
+"topic": "angles",
+"n": [
+11,
+31,
+34,
+0
+]
+},
+{
+"main": "Topic 4 - Graphs",
+"sub": "Rational functions",
+"topic": "percent",
+"n": [
+22,
+37,
+45,
+0
+]
+},
+{
+"main": "Topic 5 - Series",
+"sub": "Geometric series",
+"topic": "number",
+"n": [
+16,
+46,
+16,
+0
+]
+},
+{
+"main": "Topic 8 - Rectangular Cartesian coordinates",
+"sub": "Parallel and perpendicular lines",
+"topic": "algebra",
+"n": [
+2,
+9,
+9,
+0
+]
+},
+{
+"main": "Topic 9 - Calculus",
+"sub": "Area under the curve",
+"topic": "chance",
+"n": [
+1,
+12,
+16,
+0
+]
+},
+{
+"main": "Topic 7 - Vectors",
+"sub": "Magnitude and unit vectors",
+"topic": "algebra",
+"n": [
+2,
+0,
+0,
+0
+]
+},
+{
+"main": "Topic 9 - Calculus",
+"sub": "Tangents and normals",
+"topic": "shape",
+"n": [
+1,
+12,
+22,
+0
+]
+},
+{
+"main": "Topic 1 - Logarithmic functions and indices",
+"sub": "Graphs of exponential and logarithmic functions",
+"topic": "number",
+"n": [
+2,
+21,
+3,
+0
+]
+},
+{
+"main": "Topic 9 - Calculus",
+"sub": "Small increments and approximations",
+"topic": "shape",
+"n": [
+0,
+5,
+0,
+0
+]
+},
+{
+"main": "Topic 8 - Rectangular Cartesian coordinates",
+"sub": "Distance between two points",
+"topic": "algebra",
+"n": [
+0,
+14,
+6,
+0
+]
+},
+{
+"main": "Topic 8 - Rectangular Cartesian coordinates",
+"sub": "Dividing a line in a given ratio",
+"topic": "algebra",
+"n": [
+0,
+0,
+9,
+0
+]
+}
+]

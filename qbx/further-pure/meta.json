@@ -1,0 +1,36 @@
+{
+ "course": "IGCSE Further Pure",
+ "paid": false,
+ "website_questions": 737,
+ "game_questions": 1722,
+ "by_topic": {
+  "number": 392,
+  "percent": 379,
+  "algebra": 293,
+  "angles": 330,
+  "shape": 165,
+  "chance": 163
+ },
+ "regions": {
+  "number": "Powers, logarithms and series",
+  "percent": "Quadratics and functions",
+  "algebra": "Coordinate geometry and vectors",
+  "angles": "Trigonometry",
+  "shape": "Differentiation",
+  "chance": "Integration and motion"
+ },
+ "kinds": {
+  "num": 702,
+  "choice": 502,
+  "expr": 181,
+  "ineq": 35,
+  "list": 83,
+  "eqn": 140,
+  "coord": 64,
+  "ratio": 15
+ },
+ "left_out": {
+  "written, drawn or proof part": 433,
+  "answer cannot be typed and has no options yet": 1
+ }
+}
