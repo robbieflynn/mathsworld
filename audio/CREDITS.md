@@ -36,3 +36,4 @@ All from OpenGameArt.org, fetched from the zuujis-cc0 mirrors on GitHub.
 - Shield and dissolve: "Magic Spell SFX". Mend: "Cure Magic". Right-answer bell: "Bell dings/chimes".
 - Chest: "open chest SFX". Great dragon roar: "CC0 Deep Monster Roar". Wings: "Large Wings Flap". Fire: "Fireball" by Julien Matthey. Anvil: "Hammer on Anvil".
 - a_nature.mp3 (birdsong while exploring): "Ambient Bird Sounds" by isaiah658.
+- steps.mp3 (footsteps on gravel, stone, wood, sand and snow; built by `tools/build_steps.py`): "Different steps on wood, stone, leaves, gravel and mud" (kdd), "42 Snow and Gravel Footsteps" recorded by Corsica_S, "Fantozzi's Footsteps (Grass/Sand & Stone)", "9 Wet Snow Steps" by Iwan Gabovitch (qubodup), "Water splash and sand footsteps", Kenney "50 RPG sound effects".
