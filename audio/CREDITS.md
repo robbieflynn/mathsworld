@@ -1,4 +1,4 @@
-# MathsWorld music and sound credits
+# The Legend of Pi music and sound credits
 
 Everything here is recorded audio under a free licence. The files were shortened, levelled and converted to MP3 by
 `tools/build_audio.py`.
