@@ -6,7 +6,7 @@ Everything here is recorded audio under a free licence. The files were shortened
 ## The new music (audio/new/)
 
 Original music for The Legend of Pi, made by the game's owner with ChatGPT and supplied by them (2026-12-24). Levelled and converted by
-`tools/import_music.py`. Heard with `?music=new` until `LIVE` in `src/tracks.js` is true.
+`tools/import_music.py`. Live for everyone since 2026-12-25 (`LIVE` in `src/tracks.js`).
 
 ## Music (Creative Commons Attribution 4.0, credit required)
 
