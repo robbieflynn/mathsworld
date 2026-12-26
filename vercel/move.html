@@ -3,7 +3,7 @@
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1d2340;color:#fff;font:18px/1.5 system-ui,sans-serif}main{max-width:26em;padding:24px;text-align:center}button{display:block;width:100%;margin:12px 0;padding:14px;border:0;border-radius:12px;background:#ffd76a;color:#1d2340;font:700 17px system-ui,sans-serif;cursor:pointer}</style></head>
 <body><main id="m">Bringing your game across…</main>
 <script>
-/* THE NEW HOME'S HALF OF THE MOVE. An old link lands here (move/?to=br/%3Fteacher%3D1). This page makes up a secret, sends
+/* THE NEW HOME'S HALF OF THE MOVE. An old link lands here (move/index.html?to=br/%3Fteacher%3D1). This page makes up a secret, sends
    the browser to the old address with it, and the old address sends the browser back with every saved game and the same
    secret. Without the secret nothing is taken, so nobody can slip a made-up save into a player's browser with a link.
    Nothing is ever wiped at the old address. A game already here is replaced only if the player says so. */
@@ -13,6 +13,8 @@ const m=document.getElementById('m'),get=k=>localStorage.getItem(k),J=t=>{try{re
 const tag=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return s.length+'.'+h.toString(36);};
 const place=t=>{try{const u=new URL(t||'./',HOME);return u.origin===HOME.origin&&u.pathname.startsWith(HOME.pathname)&&!/\/move\//.test(u.pathname)?u.href:HOME.href;}catch(e){return HOME.href;}};
 const go=t=>location.replace(place(t));
+/* a pupil on the way into a live match (br/?code=.., horde-full/?c=..) is not held up by a question: it is asked next time */
+const joining=t=>/[?&](code|c)=\w/.test(t);
 const played=s=>{const o=J(s);return o&&o.started?o:null;};
 const say=o=>{const n=(o.hero&&o.hero.name)||'Pi',a=o.asked|0,s=(o.shards||[]).length;return `${n}: ${a} question${a===1?'':'s'}, ${s} shard${s===1?'':'s'}`;};
 function ask(old,here){return new Promise(ok=>{m.textContent='';const p=document.createElement('p');p.textContent='There are two saved games on this device. Which one do you want to keep playing?';m.append(p);
@@ -22,6 +24,10 @@ async function unpack(s){const b=Uint8Array.from(atob(s.replace(/-/g,'+').replac
 (async()=>{
   const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1));let to=q.get('to')||'';
   try{
+    /* ?once=1 is for front doors that everybody uses: look for an old game the first time only */
+    if(!h.get('n')&&q.has('once')&&get(PAST)!==null){go(to);return;}
+    /* and where the old address is blocked, as on some school networks, open the game instead of getting stuck */
+    if(!h.get('n')&&q.has('once')&&!(await new Promise(ok=>{const i=new Image();i.onload=()=>ok(true);i.onerror=()=>ok(false);setTimeout(()=>ok(false),4000);i.src=OLD+'assets/size1.jpg';}))){go(to);return;}
     if(!h.get('n')){const n=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');sessionStorage.setItem('mw-move',JSON.stringify({n,to}));location.replace(OLD+'?give='+n);return;}
     history.replaceState(null,'',location.pathname);
     const w=J(sessionStorage.getItem('mw-move'));sessionStorage.removeItem('mw-move');if(!w||w.n!==h.get('n')){go('');return;}to=w.to;
@@ -32,6 +38,7 @@ async function unpack(s){const b=Uint8Array.from(atob(s.replace(/-/g,'+').replac
       const here=get(k);if(here===v){past[k]=tag(v);continue;}
       if(k.startsWith(SAVE)){const o=played(v),mine=played(here);if(!o)continue;
         if(here!==null&&/_c[0-9a-f]{8}$/.test(k)){past[k]=tag(v);continue;}/* a class pupil's game is also kept on the server: the copy here is never older news */
+        if(mine&&joining(to))continue;
         if(mine&&!(await ask(o,mine))){past[k]=tag(v);continue;}
         if(mine)try{localStorage.setItem('mw-before-move-'+k,here);}catch(e){}
         m.textContent='Bringing your game across…';put(k,v);}
