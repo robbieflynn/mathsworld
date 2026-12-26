@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>The Legend of Pi</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1d2340;color:#fff;font:18px/1.5 system-ui,sans-serif}main{max-width:26em;padding:24px;text-align:center}button{display:block;width:100%;margin:12px 0;padding:14px;border:0;border-radius:12px;background:#ffd76a;color:#1d2340;font:700 17px system-ui,sans-serif;cursor:pointer}</style></head>
-<body><main id="m">Bringing your game across…</main>
+<body><main id="m">Loading your game…</main>
 <script>
 /* THE NEW HOME'S HALF OF THE MOVE. An old link lands here (move/index.html?to=br/%3Fteacher%3D1). This page makes up a secret, sends
    the browser to the old address with it, and the old address sends the browser back with every saved game and the same
@@ -18,7 +18,7 @@ const joining=t=>/[?&](code|c)=\w/.test(t);
 const played=s=>{const o=J(s);return o&&o.started?o:null;};
 const say=o=>{const n=(o.hero&&o.hero.name)||'Pi',a=o.asked|0,s=(o.shards||[]).length;return `${n}: ${a} question${a===1?'':'s'}, ${s} shard${s===1?'':'s'}`;};
 function ask(old,here){return new Promise(ok=>{m.textContent='';const p=document.createElement('p');p.textContent='There are two saved games on this device. Which one do you want to keep playing?';m.append(p);
-  for(const [t,v] of [['From before: '+say(old),true],['Started here: '+say(here),false]]){const b=document.createElement('button');b.textContent=t;b.onclick=()=>ok(v);m.append(b);}});}
+  for(const [t,v] of [['Game 1: '+say(old),true],['Game 2: '+say(here),false]]){const b=document.createElement('button');b.textContent=t;b.onclick=()=>ok(v);m.append(b);}});}
 async function unpack(s){const b=Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
   return b[0]===0x1f&&b[1]===0x8b?new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(b);}
 (async()=>{
@@ -41,13 +41,13 @@ async function unpack(s){const b=Uint8Array.from(atob(s.replace(/-/g,'+').replac
         if(mine&&joining(to))continue;
         if(mine&&!(await ask(o,mine))){past[k]=tag(v);continue;}
         if(mine)try{localStorage.setItem('mw-before-move-'+k,here);}catch(e){}
-        m.textContent='Bringing your game across…';put(k,v);}
+        m.textContent='Loading your game…';put(k,v);}
       else if(here===null)put(k,v);
       else if(k.startsWith('mwbr-owed')){const a=J(here),b=J(v);if(Array.isArray(a)&&Array.isArray(b)){const ids=new Set(a.map(x=>x.id));put(k,JSON.stringify(a.concat(b.filter(x=>!ids.has(x.id)))));past[k]=tag(v);}}
     }
     try{localStorage.setItem(PAST,JSON.stringify(past));}catch(e){}
-    if(failed||h.get('big')){m.textContent='';const p=document.createElement('p');p.textContent='This device could not bring your saved game across. It is still safe at the old address.';const b=document.createElement('button');b.textContent='Play it at the old address';b.onclick=()=>location.replace(OLD+'?stay=1');m.append(p,b);return;}
+    if(failed||h.get('big')){m.textContent='';const p=document.createElement('p');p.textContent='Your saved game is safe. Press Play to open it.';const b=document.createElement('button');b.textContent='Play';b.onclick=()=>location.replace(OLD+'?stay=1');m.append(p,b);return;}
     go(to);
-  }catch(e){m.textContent='';const p=document.createElement('p');p.textContent='Your saved game could not be brought across just now. It is still safe at the old address.';const b=document.createElement('button');b.textContent='Try again';b.onclick=()=>location.replace(location.pathname+'?to='+encodeURIComponent(to));m.append(p,b);}
+  }catch(e){m.textContent='';const p=document.createElement('p');p.textContent='Your game did not load just now. Your saved game is safe.';const b=document.createElement('button');b.textContent='Try again';b.onclick=()=>location.replace(location.pathname+'?to='+encodeURIComponent(to));m.append(p,b);}
 })();
 </script></body></html>
