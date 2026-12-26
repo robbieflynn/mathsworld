@@ -1,4 +1,4 @@
-# MathsWorld
+# The Legend of Pi
 
 A maths adventure game that runs in the browser.
 
