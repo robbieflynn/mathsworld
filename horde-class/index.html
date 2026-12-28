@@ -3,6 +3,7 @@
 <head><script>if(location.hostname==='robbieflynn.github.io')document.write('<script src="/mathsworld/old-address.js"><\/script>')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='11' fill='%231d2453'/%3E%3Cpath fill='%23e9b84e' d='M8.5 26.5C9.5 17.5 13.5 14 21 14H56.5L54 23H46.5C45.6 30 45 36.5 45.6 41.5C46 44.6 47.4 45.6 49.4 45.6C51 45.6 52.4 44.8 53.8 43L56 45C53.6 50.2 50 52.6 45.4 52.6C39 52.6 36.4 48.6 36.8 41.8C37.1 36.4 38 30 39 23H28.6C27.8 32.4 25.4 42.6 20.8 52H11C16.6 42.8 19.8 32.6 20.8 23C16 23 13.2 23.6 11.4 27Z'/%3E%3C/svg%3E">
 <title>The Legend of Pi: Hold the Heartstone</title>
 <meta name="apple-mobile-web-app-title" content="Legend of Pi"><meta name="application-name" content="The Legend of Pi">
 <meta name="description" content="A 3D fantasy maths adventure. Explore Numeria, push back the Gloom and raise a dragon by answering maths questions at your own level."><meta property="og:type" content="website"><meta property="og:site_name" content="The Legend of Pi"><meta property="og:title" content="The Legend of Pi"><meta property="og:description" content="A 3D fantasy maths adventure. Explore Numeria, push back the Gloom and raise a dragon by answering maths questions at your own level.">
@@ -263,15 +264,21 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
       <div id="cpHair" class="cpage" hidden>
         <div><label>Hair</label><div class="opts" id="chair"></div></div>
         <div><label>Hairstyle</label><div class="opts" id="chs"></div></div>
+        <div hidden><label>Hairstyle</label><div class="opts" id="cehs"></div></div>
         <div><label>Hair colour</label><div class="opts" id="chc"></div></div>
       </div>
       <div id="cpClothes" class="cpage" hidden>
         <div><label>Colour of the clothes</label><div class="opts" id="chue"></div></div>
+        <p class="fine" id="ccapeNote" hidden></p>
+        <div hidden><label>Hood</label><div class="opts" id="cehood"></div></div>
+        <div hidden><label>Cape and hood colour</label><div class="opts" id="cecl"></div></div>
+        <div hidden><label>Tunic colour</label><div class="opts" id="cetu"></div></div>
         <div><label>On the head</label><div class="opts" id="chatk"></div></div>
         <div><label>Cape</label><div class="opts" id="ccape"></div></div>
         <div id="ccloakRow"><label>Cloak</label><div class="opts" id="ccloak"></div></div>
         <div id="cchampRow" hidden><label>Champion's cape</label><div class="opts" id="cchamp"></div></div>
-        <div id="cgemRow"><label>Staff gem</label><div class="opts" id="cgem"></div></div>
+        <div id="cglowRow"><label>Crystal gem</label><div class="opts" id="cglow"></div></div>
+        <div id="cgemRow"><label>Power gem</label><div class="opts" id="cgem"></div></div>
         <p id="cshopNote" style="margin:0;font-size:.9rem;opacity:.85" hidden></p>
       </div>
       <div id="cyearRow"><label>Your school year (sets how hard the maths is)</label><div class="opts" id="cyear"></div></div>
@@ -329,7 +336,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 for(const e of['gesturestart','gesturechange','gestureend'])document.addEventListener(e,ev=>ev.preventDefault(),{passive:false});
 document.addEventListener('touchmove',ev=>{if(ev.touches.length>1&&ev.target.id!=='cv')ev.preventDefault();},{passive:false});
 {let last=0;document.addEventListener('touchend',ev=>{const n=Date.now(),t=ev.target;if(n-last<320&&!(t.closest&&t.closest('button,input,select,a,#joy')))ev.preventDefault();last=n;},{passive:false});}</script>
-<script>window.MW_ASSETS='../assets/';window.MW_AUDIO='../audio/';window.MW_HORDE_CLASS=1;</script><script type="module" src="horde.js?v=1798377208"></script>
+<script>window.MW_ASSETS='../assets/';window.MW_AUDIO='../audio/';window.MW_HORDE_CLASS=1;</script><script type="module" src="horde.js?v=1798454584"></script>
 <script>/* the public host lets browsers keep this page for ten minutes: if a newer build is out, fetch it and reload once */
 (async()=>{try{if(!/github\.io$/.test(location.hostname))return;const v=t=>+((/horde\.js\?v=(\d+)/.exec(t)||[])[1]||0),me=v(document.documentElement.innerHTML);if(!me)return;const now=v(await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()));if(now>me&&sessionStorage.getItem('mw-upd')!==String(now)){sessionStorage.setItem('mw-upd',String(now));await fetch(location.href,{cache:'reload'});/* never reload under a player (Rob 2026-12-21: the game reloaded mid-play): only while the title screen is still up; otherwise it comes at the next visit, without a word to the player */const playing=()=>{/* never reload once the game has loaded */if(window.READY)return true;const t=document.getElementById('title');return !!(window.MW&&window.MW.mode&&window.MW.mode!=='title')||!!(t&&t.hidden);};if(!playing())location.reload();}}catch(e){}})();</script>
 </body>
