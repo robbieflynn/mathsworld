@@ -15,9 +15,8 @@ let pages=0;for(const f of files.filter(f=>/(^|\/)index\.html$/.test(f))){
   /* a page names its own scripts and the shared folders; it has no use for the other pages' scripts */
   for(const k in map)if(k.includes('/')?/^(assets|audio|qb|qbx)\//.test(k)||k.startsWith(f.replace('index.html','')):true)mine[k]=map[k];
   let h=fs.readFileSync(path.join(OUT,f),'utf8');
-  h=h.replace(/(<script[^>]*\ssrc=")([^":?]+\.js)(\?[^"]*)?"/g,(m,a,s)=>{const k=path.posix.normalize(path.posix.join(/<base href="\.\.\/"/.test(h)?'.':path.posix.dirname(f),s));if(!map[k])throw new Error(f+' asks for '+s+', which is not here');return `${a}${s}?h=${map[k]}"`;});
+  h=h.replace(/(<script[^>]*\ssrc=")([^":?/][^":?]*\.js)(\?[^"]*)?"/g,(m,a,s)=>{const k=path.posix.normalize(path.posix.join(/<base href="\.\.\/"/.test(h)?'.':path.posix.dirname(f),s));if(!map[k])throw new Error(f+' asks for '+s+', which is not here');return `${a}${s}?h=${map[k]}"`;});
   const head=/<head[^>]*>/i;if(!head.test(h))throw new Error('no head in '+f);
   h=h.replace(head,m=>m+'\n<script>'+shim.replace('__MAP__',()=>JSON.stringify(mine)).replace('__UP__',JSON.stringify('../'.repeat(depth)||'./'))+'</script>');
   fs.writeFileSync(path.join(OUT,f),h);pages++;}
-fs.mkdirSync(path.join(OUT,'move'),{recursive:true});fs.copyFileSync('vercel/move.html',path.join(OUT,'move/index.html'));
 console.log(`${files.length} files, ${pages} pages, ${Object.keys(map).length} fingerprints`);
