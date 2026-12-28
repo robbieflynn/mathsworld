@@ -3,7 +3,7 @@
    mrflynnib.com/play and on Vercel, and there it must stay quiet. To undo the move, set ON to false.
    ?stay=1 still plays here, and ?bring=1 is left alone. It only ever sends saves to NEW, and only sends games and
    settings, never a class sign-in. Nothing here is ever deleted. */
-(()=>{const ON=false,HERE='robbieflynn.github.io',NEW='https://www.mrflynnib.com/play/',q=new URLSearchParams(location.search);
+(()=>{const ON=true,HERE='robbieflynn.github.io',NEW='https://www.mrflynnib.com/play/',q=new URLSearchParams(location.search);
 if(!ON||location.hostname!==HERE||q.has('stay')||q.has('bring')||window.top!==window)return;
 const s=document.currentScript,root=new URL('./',s.src),n=q.get('give');
 if(n===null){const to=location.pathname.slice(root.pathname.length)+location.search+location.hash;location.replace(NEW+'move/index.html?to='+encodeURIComponent(to));return;}
