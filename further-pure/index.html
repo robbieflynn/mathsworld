@@ -241,7 +241,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 
   <div id="title" class="screen" hidden>
     <h1 class="logo">The Legend of <span>Pi</span></h1>
-    <p class="sub">A mathematics adventure</p><p class="sndAsk" hidden></p>
+    <p class="sub">A mathematics adventure</p>
     <div class="btns"><button id="btnContinue" hidden>Continue</button><button id="btnNew">New adventure</button></div>
     <small>Models by Kay Lousberg (KayKit) and Quaternius, CC0. Progress saves in this browser.</small>
   </div>
@@ -326,7 +326,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 
   <div id="modal" hidden><div class="pn mp" id="modalBody"></div></div>
   <div id="banner"></div><div id="toast"></div>
-  <div id="boot" class="screen"><h1 class="logo">The Legend of <span>Pi</span></h1><p class="sub">A mathematics adventure</p><div class="load"><i id="bar"></i></div><p id="bootmsg" style="font-weight:500">Loading…</p><p class="sndAsk" hidden></p></div>
+  <div id="boot" class="screen"><h1 class="logo">The Legend of <span>Pi</span></h1><p class="sub">A mathematics adventure</p><div class="load"><i id="bar"></i></div><p id="bootmsg" style="font-weight:500">Loading…</p><button id="begin" class="btn" hidden>Begin</button></div>
   <div id="lost" class="screen" hidden style="background:radial-gradient(circle at 50% 35%,#27367a,#0d1226 70%);z-index:60"><h2 style="margin:0">One moment…</h2><p style="max-width:440px;font-weight:500">The graphics paused. Your progress is saved. The game is switching to faster graphics.</p><button id="lostBtn" class="btn" hidden>Reload the game</button></div>
   <div id="fade"></div>
 </div>
@@ -336,16 +336,17 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 for(const e of['gesturestart','gesturechange','gestureend'])document.addEventListener(e,ev=>ev.preventDefault(),{passive:false});
 document.addEventListener('touchmove',ev=>{if(ev.touches.length>1&&ev.target.id!=='cv')ev.preventDefault();},{passive:false});
 {let last=0;document.addEventListener('touchend',ev=>{const n=Date.now(),t=ev.target;if(n-last<320&&!(t.closest&&t.closest('button,input,select,a,#joy')))ev.preventDefault();last=n;},{passive:false});}</script>
-<script>window.MW_ASSETS='../assets/';window.MW_AUDIO='../audio/';window.MW_QB='../qb/';window.MW_COURSE='further-pure';if(!/[?&]k=/.test(location.search))history.replaceState(null,'',location.pathname+(location.search?location.search+'&':'?')+'k=furtherpure'+location.hash);</script><script type="module" src="game.js?v=1798457509"></script>
-<style>.sndAsk{margin:0;font:800 1.05rem Nunito,Verdana,sans-serif;color:#fff6dd;background:rgba(13,18,38,.72);border:2px solid #f3c14b;border-radius:99px;padding:.45em 1.1em;animation:sndAsk 1.8s ease-in-out infinite}.sndAsk[hidden]{display:none}.phl .sndAsk{font-size:.9rem;padding:.3em .9em}@keyframes sndAsk{50%{opacity:.55}}@media(prefers-reduced-motion:reduce){.sndAsk{animation:none}}</style>
-<script>/* the theme from the very first moment. Browsers keep a page silent until it has been clicked or tapped: where that is so, the page asks for the
-   click, and the first one anywhere starts the music, also while the game is still loading. audio.js takes the playing piece over (window.MW_SND). */
+<script>window.MW_ASSETS='../assets/';window.MW_AUDIO='../audio/';window.MW_QB='../qb/';window.MW_COURSE='further-pure';if(!/[?&]k=/.test(location.search))history.replaceState(null,'',location.pathname+(location.search?location.search+'&':'?')+'k=furtherpure'+location.hash);</script><script type="module" src="game.js?v=1798470879"></script>
+<style>#begin{margin-top:18px;font-size:1.7rem;padding:.5em 1.9em;animation:begin 1.8s ease-in-out infinite}#begin[hidden]{display:none}@keyframes begin{50%{filter:brightness(1.12);box-shadow:0 0 26px rgba(243,193,75,.75)}}@media(prefers-reduced-motion:reduce){#begin{animation:none}}#boot.ready .load,#boot.ready #bootmsg{display:none}#boot.go{opacity:0;transition:opacity .7s;pointer-events:none}</style>
+<script>/* the theme from the very first moment. It starts on arrival where the browser allows that. Many keep a page silent until it has been
+   clicked or tapped: there the first click anywhere starts it, also while the game is still loading, and if there has been none by the time the
+   game is ready, main.js puts a Begin button on the opening screen (S.ask). audio.js takes the playing piece over (window.MW_SND). */
 (()=>{let o={};try{o=JSON.parse(localStorage.getItem('mathsworld-opts'))||{};}catch(e){}const mv=o.mv==null?.6:+o.mv;if(o.mute||o.sound===false||mv<=.02||/[?&]music=old/.test(location.search))return;
-const S=window.MW_SND={},ask=document.querySelectorAll('.sndAsk'),a=S.el=new Audio();a.crossOrigin='anonymous';a.loop=true;a.volume=mv*.75;a.src=(window.MW_AUDIO||'audio/')+'new/title.mp3';
+const S=window.MW_SND={},a=S.el=new Audio();a.crossOrigin='anonymous';a.loop=true;a.volume=mv*.75;a.src=(window.MW_AUDIO||'audio/')+'new/title.mp3';
 const ctx=()=>{if(!S.ctx)try{S.ctx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}if(S.ctx&&S.ctx.state!=='running')S.ctx.resume().catch(()=>{});},EV=['pointerup','click','touchend','keydown'];
-const go=e=>{if(e.type==='keydown'&&(e.key==='Escape'||e.metaKey||e.ctrlKey))return;if(S.taken){end();return;}ctx();const r=a.play();r&&r.then(()=>{S.on=1;end();}).catch(()=>{});},end=()=>{ask.forEach(q=>{q.hidden=true;});EV.forEach(e=>removeEventListener(e,go,true));};S.end=end;
+const go=e=>{if(e.type==='keydown'&&(e.key==='Escape'||e.metaKey||e.ctrlKey))return;if(S.taken){end();return;}ctx();const r=a.play();r&&r.then(()=>{S.on=1;end();}).catch(()=>{});},end=()=>{S.ask=false;S.began&&S.began();EV.forEach(e=>removeEventListener(e,go,true));};S.end=end;
 EV.forEach(e=>addEventListener(e,go,true));document.addEventListener('visibilitychange',()=>{if(S.taken)return;if(document.hidden)a.pause();else if(S.on)a.play().catch(()=>{});});
-const r=a.play();r&&r.then(()=>{S.on=1;ctx();end();}).catch(()=>{if(S.on||S.taken)return;ask.forEach(q=>{q.textContent=(matchMedia('(pointer:coarse)').matches?'Tap':'Click')+' anywhere for the music';q.hidden=false;});});})();</script>
+const r=a.play();r&&r.then(()=>{S.on=1;ctx();end();}).catch(e=>{if(!S.on&&!S.taken&&e&&e.name==='NotAllowedError')S.ask=true;});})();</script>
 <script>/* the public host lets browsers keep this page for ten minutes: if a newer build is out, fetch it and reload once */
 (async()=>{try{if(!/github\.io$/.test(location.hostname))return;const v=t=>+((/game\.js\?v=(\d+)/.exec(t)||[])[1]||0),me=v(document.documentElement.innerHTML);if(!me)return;const now=v(await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()));if(now>me&&sessionStorage.getItem('mw-upd')!==String(now)){sessionStorage.setItem('mw-upd',String(now));await fetch(location.href,{cache:'reload'});/* never reload under a player (Rob 2026-12-21: the game reloaded mid-play): only while the title screen is still up; otherwise it comes at the next visit, without a word to the player */const playing=()=>{const t=document.getElementById('title');return !!(window.MW&&window.MW.mode&&window.MW.mode!=='title')||!!(t&&t.hidden);};if(!playing())location.reload();}}catch(e){}})();</script>
 </body>
