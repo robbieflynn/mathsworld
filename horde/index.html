@@ -6,8 +6,8 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='11' fill='%231d2453'/%3E%3Cpath fill='%23e9b84e' d='M8.5 26.5C9.5 17.5 13.5 14 21 14H56.5L54 23H46.5C45.6 30 45 36.5 45.6 41.5C46 44.6 47.4 45.6 49.4 45.6C51 45.6 52.4 44.8 53.8 43L56 45C53.6 50.2 50 52.6 45.4 52.6C39 52.6 36.4 48.6 36.8 41.8C37.1 36.4 38 30 39 23H28.6C27.8 32.4 25.4 42.6 20.8 52H11C16.6 42.8 19.8 32.6 20.8 23C16 23 13.2 23.6 11.4 27Z'/%3E%3C/svg%3E">
 <title>The Legend of Pi: Hold the Heartstone</title>
 <meta name="apple-mobile-web-app-title" content="Legend of Pi"><meta name="application-name" content="The Legend of Pi">
-<meta name="description" content="A 3D fantasy maths adventure. Explore Numeria, push back the Gloom and raise a dragon by answering maths questions at your own level."><meta property="og:type" content="website"><meta property="og:site_name" content="The Legend of Pi"><meta property="og:title" content="The Legend of Pi"><meta property="og:description" content="A 3D fantasy maths adventure. Explore Numeria, push back the Gloom and raise a dragon by answering maths questions at your own level.">
-<meta name="claude:search" content="The Legend of Pi is a 3D fantasy maths adventure game for Years 7 to 9. Choose a hero, explore a wide open world of rivers, forests and mountains, push back a grey murk called the Gloom, and battle Gloom creatures by casting spells with typed maths answers. A bright storybook diorama look with animated characters, a rebuildable keep and saved progress.">
+<meta name="description" content="A mathematics adventure. Explore Numeria, push back the Gloom and raise a dragon by answering maths questions at your own level."><meta property="og:type" content="website"><meta property="og:site_name" content="The Legend of Pi"><meta property="og:title" content="The Legend of Pi"><meta property="og:description" content="A mathematics adventure. Explore Numeria, push back the Gloom and raise a dragon by answering maths questions at your own level.">
+<meta name="claude:search" content="The Legend of Pi is a mathematics adventure, a 3D fantasy game for Years 7 to 9. Choose a hero, explore a wide open world of rivers, forests and mountains, push back a grey murk called the Gloom, and battle Gloom creatures by casting spells with typed maths answers. A bright storybook diorama look with animated characters, a rebuildable keep and saved progress.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -241,7 +241,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 
   <div id="title" class="screen" hidden>
     <h1 class="logo">The Legend of <span>Pi</span></h1>
-    <p class="sub">A mathematics adventure</p>
+    <p class="sub">A mathematics adventure</p><p class="sndAsk" hidden></p>
     <div class="btns"><button id="btnContinue" hidden>Continue</button><button id="btnNew">New adventure</button></div>
     <small>Models by Kay Lousberg (KayKit) and Quaternius, CC0. Progress saves in this browser.</small>
   </div>
@@ -326,7 +326,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 
   <div id="modal" hidden><div class="pn mp" id="modalBody"></div></div>
   <div id="banner"></div><div id="toast"></div>
-  <div id="boot" class="screen"><h1 class="logo">The Legend of <span>Pi</span></h1><p class="sub">A mathematics adventure</p><div class="load"><i id="bar"></i></div><p id="bootmsg" style="font-weight:500">Gathering the shards of the Heartstone…</p></div>
+  <div id="boot" class="screen"><h1 class="logo">The Legend of <span>Pi</span></h1><p class="sub">A mathematics adventure</p><div class="load"><i id="bar"></i></div><p id="bootmsg" style="font-weight:500">Loading…</p><p class="sndAsk" hidden></p></div>
   <div id="lost" class="screen" hidden style="background:radial-gradient(circle at 50% 35%,#27367a,#0d1226 70%);z-index:60"><h2 style="margin:0">One moment…</h2><p style="max-width:440px;font-weight:500">The graphics paused. Your progress is saved. The game is switching to faster graphics.</p><button id="lostBtn" class="btn" hidden>Reload the game</button></div>
   <div id="fade"></div>
 </div>
@@ -336,7 +336,16 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 for(const e of['gesturestart','gesturechange','gestureend'])document.addEventListener(e,ev=>ev.preventDefault(),{passive:false});
 document.addEventListener('touchmove',ev=>{if(ev.touches.length>1&&ev.target.id!=='cv')ev.preventDefault();},{passive:false});
 {let last=0;document.addEventListener('touchend',ev=>{const n=Date.now(),t=ev.target;if(n-last<320&&!(t.closest&&t.closest('button,input,select,a,#joy')))ev.preventDefault();last=n;},{passive:false});}</script>
-<script>window.MW_ASSETS='../assets/';window.MW_AUDIO='../audio/';</script><script type="module" src="horde.js?v=1798454583"></script>
+<script>window.MW_ASSETS='../assets/';window.MW_AUDIO='../audio/';</script><script type="module" src="horde.js?v=1798457512"></script>
+<style>.sndAsk{margin:0;font:800 1.05rem Nunito,Verdana,sans-serif;color:#fff6dd;background:rgba(13,18,38,.72);border:2px solid #f3c14b;border-radius:99px;padding:.45em 1.1em;animation:sndAsk 1.8s ease-in-out infinite}.sndAsk[hidden]{display:none}.phl .sndAsk{font-size:.9rem;padding:.3em .9em}@keyframes sndAsk{50%{opacity:.55}}@media(prefers-reduced-motion:reduce){.sndAsk{animation:none}}</style>
+<script>/* the theme from the very first moment. Browsers keep a page silent until it has been clicked or tapped: where that is so, the page asks for the
+   click, and the first one anywhere starts the music, also while the game is still loading. audio.js takes the playing piece over (window.MW_SND). */
+(()=>{let o={};try{o=JSON.parse(localStorage.getItem('mathsworld-opts'))||{};}catch(e){}const mv=o.mv==null?.6:+o.mv;if(o.mute||o.sound===false||mv<=.02||/[?&]music=old/.test(location.search))return;
+const S=window.MW_SND={},ask=document.querySelectorAll('.sndAsk'),a=S.el=new Audio();a.crossOrigin='anonymous';a.loop=true;a.volume=mv*.75;a.src=(window.MW_AUDIO||'audio/')+'new/title.mp3';
+const ctx=()=>{if(!S.ctx)try{S.ctx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}if(S.ctx&&S.ctx.state!=='running')S.ctx.resume().catch(()=>{});},EV=['pointerup','click','touchend','keydown'];
+const go=e=>{if(e.type==='keydown'&&(e.key==='Escape'||e.metaKey||e.ctrlKey))return;if(S.taken){end();return;}ctx();const r=a.play();r&&r.then(()=>{S.on=1;end();}).catch(()=>{});},end=()=>{ask.forEach(q=>{q.hidden=true;});EV.forEach(e=>removeEventListener(e,go,true));};S.end=end;
+EV.forEach(e=>addEventListener(e,go,true));document.addEventListener('visibilitychange',()=>{if(S.taken)return;if(document.hidden)a.pause();else if(S.on)a.play().catch(()=>{});});
+const r=a.play();r&&r.then(()=>{S.on=1;ctx();end();}).catch(()=>{if(S.on||S.taken)return;ask.forEach(q=>{q.textContent=(matchMedia('(pointer:coarse)').matches?'Tap':'Click')+' anywhere for the music';q.hidden=false;});});})();</script>
 <script>/* the public host lets browsers keep this page for ten minutes: if a newer build is out, fetch it and reload once */
 (async()=>{try{if(!/github\.io$/.test(location.hostname))return;const v=t=>+((/horde\.js\?v=(\d+)/.exec(t)||[])[1]||0),me=v(document.documentElement.innerHTML);if(!me)return;const now=v(await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()));if(now>me&&sessionStorage.getItem('mw-upd')!==String(now)){sessionStorage.setItem('mw-upd',String(now));await fetch(location.href,{cache:'reload'});/* never reload under a player (Rob 2026-12-21: the game reloaded mid-play): only while the title screen is still up; otherwise it comes at the next visit, without a word to the player */const playing=()=>{/* never reload once the game has loaded */if(window.READY)return true;const t=document.getElementById('title');return !!(window.MW&&window.MW.mode&&window.MW.mode!=='title')||!!(t&&t.hidden);};if(!playing())location.reload();}}catch(e){}})();</script>
 </body>

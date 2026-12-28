@@ -1,6 +1,6 @@
 # The Legend of Pi
 
-A maths adventure game that runs in the browser.
+A mathematics adventure that runs in the browser.
 
 Play it here: https://robbieflynn.github.io/mathsworld/
 
