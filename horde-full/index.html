@@ -336,7 +336,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 for(const e of['gesturestart','gesturechange','gestureend'])document.addEventListener(e,ev=>ev.preventDefault(),{passive:false});
 document.addEventListener('touchmove',ev=>{if(ev.touches.length>1&&ev.target.id!=='cv')ev.preventDefault();},{passive:false});
 {let last=0;document.addEventListener('touchend',ev=>{const n=Date.now(),t=ev.target;if(n-last<320&&!(t.closest&&t.closest('button,input,select,a,#joy')))ev.preventDefault();last=n;},{passive:false});}</script>
-<script>window.MW_ASSETS='../assets/';window.MW_AUDIO='../audio/';window.MW_HORDE_CLASS=1;</script><script type="module" src="horde.js?v=1798487243"></script>
+<script>window.MW_ASSETS='../assets/';window.MW_AUDIO='../audio/';window.MW_HORDE_CLASS=1;</script><script type="module" src="horde.js?v=1798542211"></script>
 <style>#begin{margin-top:18px;font-size:1.7rem;padding:.5em 1.9em;animation:begin 1.8s ease-in-out infinite}#begin[hidden]{display:none}@keyframes begin{50%{filter:brightness(1.12);box-shadow:0 0 26px rgba(243,193,75,.75)}}@media(prefers-reduced-motion:reduce){#begin{animation:none}}#boot.ready .load,#boot.ready #bootmsg{display:none}#boot.go{opacity:0;transition:opacity .7s;pointer-events:none}</style>
 <script>/* the theme from the very first moment. It starts on arrival where the browser allows that. Many keep a page silent until it has been
    clicked or tapped: there the first click anywhere starts it, also while the game is still loading, and if there has been none by the time the
