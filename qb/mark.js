@@ -1,4 +1,4 @@
-/* Marking code from mrflynnib.com Years 1 to 9 banks, unchanged. */
+/* Marking code from mrflynnib.com Years 1 to 9 banks, unchanged but for times with am or pm (TIMES). */
 window.MWMARK=(function(){
 function norm(s){s=String(s).trim().replace(/[\u2212\u2013\u2014]/g,'-').replace(/[\u00d7\u00b7\u22c5]/g,'*').replace(/\u00f7/g,'/').replace(/\u00b2/g,'^2').replace(/\u00b3/g,'^3').replace(/\u2074/g,'^4').replace(/\u221a/g,'sqrt').replace(/\u03c0/g,'pi')
   .replace(/\u2264|=</g,'<=').replace(/\u2265|=>/g,'>=').replace(/\u00bd/g,' 1/2').replace(/\u00bc/g,' 1/4').replace(/\u00be/g,' 3/4').replace(/\*\*/g,'^').replace(/\bPi\b|\bPI\b/g,'pi');
@@ -119,7 +119,7 @@ function ratio(s,a){var f=function(z){return norm(z).split(/\s*(?::|\bto\b)\s*/)
   if(x.every(function(p,i){return same(p.v,y[i].v);}))return R(1);return x.every(function(p,i){return same(p.v*y[0].v,y[i].v*x[0].v);})?R(0,'That ratio is equal, but it is not in the form asked for.'):R(0,'Not quite. Try again.');}
 function clock(s){var m=/^(\d{1,2})\s*[:.h]?\s*(\d{2})?\s*(am|pm|a\.m\.?|p\.m\.?)?$/i.exec(norm(s));if(!m&&/^noon|midday$/i.test(s))return {h:12,m:0,p:'p'};if(!m)return null;var q=/^\d{4}$/.test(norm(s));var h=+m[1],n=+(m[2]||0);if(h>24||n>59)return null;return {h:h,m:n,p:m[3]?m[3][0].toLowerCase():'',q:q};}
 function h24(c){return (c.p==='p'&&c.h<12?c.h+12:c.p==='a'&&c.h===12?0:c.h)*60+c.m;}
-function time(s,a){var x=clock(s),y=clock(a);if(!x)return R(0,UNREAD);if(h24(x)===h24(y)){if(y.p&&!x.p&&x.h!==12&&x.h!==0)return R(0,'Right time. Now write it with am or pm.');if(!y.p&&x.p)return R(0,'Right time. Now write it with the 24-hour clock.');return R(1);}if(!x.p&&x.h%12===y.h%12&&x.m===y.m)return R(0,'Check morning or afternoon: use am or pm, or the 24-hour clock.');return R(0,'Not quite. Try again.');}
+function time(s,a){var x=clock(s),y=clock(a);if(!x)return R(0,UNREAD);if(x.p&&(x.h>12||x.h<1))return R(0,'With am or pm, the hour goes from 1 to 12.');if(h24(x)===h24(y)){if(y.p&&!x.p)return R(0,'Right time. Now write it with am or pm.');if(!y.p&&x.p)return R(0,'Right time. Now write it with the 24-hour clock.');return R(1);}if(!x.p&&x.h%12===y.h%12&&x.m===y.m)return R(0,'Check morning or afternoon: use am or pm, or the 24-hour clock.');return R(0,'Not quite. Try again.');}
 function nocash(s){return String(s).replace(/AED|CHF|SAR|[ASC]?\$|[\u00a3\u20ac]/g,'');}
 function expr(s,a){s=nocash(s);var y=parse(a),L=letters(y),noX=L.indexOf('x')<0&&L.indexOf('X')<0,t=noX&&L.length?norm(s).replace(/([\d)])\s*[xX]\s*(?=[\d(])|(\S) [xX] (?=\S)/g,'$1$2*'):s,x=parse(t,noX&&!L.length);if(!x)return R(0,UNREAD);fixcase(x,L);
   var M=letters(x);if(M.some(function(l){return L.indexOf(l)<0;}))return R(0,L.length?'Use only the letters in the question.':UNREAD);
