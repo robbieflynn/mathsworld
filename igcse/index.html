@@ -41,7 +41,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 #title{justify-content:flex-start;padding-top:8vh;background:linear-gradient(rgba(13,18,38,.55),rgba(13,18,38,0) 45%,rgba(13,18,38,.5))}
 #title .btns{margin-top:auto;margin-bottom:9vh;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 #title .btns button{font-size:1.35rem;padding:.55em 1.5em}
-#title small{position:absolute;bottom:10px;left:0;right:0;font-weight:500;opacity:.85;text-shadow:0 1px 4px #000}
+#title small{position:absolute;bottom:10px;left:0;right:0;font-weight:500;opacity:.85;text-shadow:0 1px 4px #000}#title #saveNote{font-size:1rem;font-weight:700;opacity:1;bottom:16px;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:6px 16px;border-radius:99px;background:rgba(20,26,51,.62);text-align:center}.php #title #saveNote,.phl #title #saveNote{font-size:.78rem;padding:4px 12px;bottom:6px}
 
 #creator{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding:16px;pointer-events:none}
 .cpanel{pointer-events:auto;width:min(430px,100%);padding:18px;display:flex;flex-direction:column;gap:12px;max-height:100%;overflow:auto}
@@ -243,7 +243,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
     <h1 class="logo">The Legend of <span>Pi</span></h1>
     <p class="sub">A mathematics adventure</p>
     <div class="btns"><button id="btnContinue" hidden>Continue</button><button id="btnNew">New adventure</button></div>
-    <small>Models by Kay Lousberg (KayKit) and Quaternius, CC0. Progress saves in this browser.</small>
+    <small id="saveNote">Your game is saved on this device.</small>
   </div>
 
   <div id="creator" hidden>
@@ -336,7 +336,7 @@ button.ghost{background:rgba(20,26,51,.8);color:var(--paper);border-color:var(--
 for(const e of['gesturestart','gesturechange','gestureend'])document.addEventListener(e,ev=>ev.preventDefault(),{passive:false});
 document.addEventListener('touchmove',ev=>{if(ev.touches.length>1&&ev.target.id!=='cv')ev.preventDefault();},{passive:false});
 {let last=0;document.addEventListener('touchend',ev=>{const n=Date.now(),t=ev.target;if(n-last<320&&!(t.closest&&t.closest('button,input,select,a,#joy')))ev.preventDefault();last=n;},{passive:false});}</script>
-<script>window.MW_ASSETS='../assets/';window.MW_AUDIO='../audio/';window.MW_QB='../qb/';window.MW_COURSE='igcse';if(!/[?&]k=/.test(location.search))history.replaceState(null,'',location.pathname+(location.search?location.search+'&':'?')+'k=igcse'+location.hash);</script><script type="module" src="game.js?v=1798663639"></script>
+<script>window.MW_ASSETS='../assets/';window.MW_AUDIO='../audio/';window.MW_QB='../qb/';window.MW_COURSE='igcse';if(!/[?&]k=/.test(location.search))history.replaceState(null,'',location.pathname+(location.search?location.search+'&':'?')+'k=igcse'+location.hash);</script><script type="module" src="game.js?v=1798703272"></script>
 <style>#begin{margin-top:18px;font-size:1.7rem;padding:.5em 1.9em;animation:begin 1.8s ease-in-out infinite}#begin[hidden]{display:none}@keyframes begin{50%{filter:brightness(1.12);box-shadow:0 0 26px rgba(243,193,75,.75)}}@media(prefers-reduced-motion:reduce){#begin{animation:none}}#boot.ready .load,#boot.ready #bootmsg{display:none}#boot.go{opacity:0;transition:opacity .7s;pointer-events:none}</style>
 <script>/* the theme from the very first moment. It starts on arrival where the browser allows that. Many keep a page silent until it has been
    clicked or tapped: there the first click anywhere starts it, also while the game is still loading, and if there has been none by the time the
