@@ -101,7 +101,7 @@ function num(s,a,o,post,pre){o=o||{};var x=number(s,post,pre),y=number(a);if(!x)
     if(x.k==='mixed'&&x.n>=x.d)return R(0,'Right value, but the fraction part must be less than 1.');}
   return R(1);}
 function many(s){s=String(s);if(!/,\s/.test(s))s=s.replace(/,/g,' , ');return norm(s).replace(/[{}()]/g,'').split(/\s*(?:,|;|\band\b|\bor\b)\s*/).filter(function(x){return x!=='';});}
-function list(s,a,o){var r=list1(s,a,o);if(!r.ok&&/,/.test(s)&&/,\s/.test(s)){var q=list1(String(s).replace(/,\s*/g,' , '),a,o);if(q.ok)return q;}return r;}
+function list(s,a,o){s=String(s).replace(/[£$€]/g,'');var r=list1(s,a,o);if(!r.ok&&/,/.test(s)&&/,\s/.test(s)){var q=list1(String(s).replace(/,\s*/g,' , '),a,o);if(q.ok)return q;}return r;}
 function list1(s,a,o){
   const keys=many(a);
   const x=many(s).map((token,i)=>{
