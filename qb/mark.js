@@ -1,4 +1,4 @@
-/* Marking code from mrflynnib.com Years 1 to 9 banks, unchanged but for times with am or pm (TIMES). */
+/* Marking code from mrflynnib.com Years 1 to 9 banks, with the additions in tools/qbank/marker.py. */
 window.MWMARK=(function(){
 function norm(s){s=String(s).trim().replace(/[\u2212\u2013\u2014]/g,'-').replace(/[\u00d7\u00b7\u22c5]/g,'*').replace(/\u00f7/g,'/').replace(/\u00b2/g,'^2').replace(/\u00b3/g,'^3').replace(/\u2074/g,'^4').replace(/\u221a/g,'sqrt').replace(/\u03c0/g,'pi')
   .replace(/\u2264|=</g,'<=').replace(/\u2265|=>/g,'>=').replace(/\u00bd/g,' 1/2').replace(/\u00bc/g,' 1/4').replace(/\u00be/g,' 3/4').replace(/\*\*/g,'^').replace(/\bPi\b|\bPI\b/g,'pi');
@@ -12,7 +12,7 @@ function parse(src,xmul){ // syntax tree of an expression, or null
   var i=0;if(!t.length)return null;
   function sum(){var a=[],g=1;a.push(term());while(t[i]==='+'||t[i]==='-'){g=t[i++]==='-'?-1:1;var x=term();a.push(g<0?{t:'neg',a:x}:x);}return a.length>1?{t:'sum',a:a}:a[0];}
   function term(){var r=fac();while(i<t.length&&t[i]!=='+'&&t[i]!=='-'&&t[i]!==')'){var d=0;if(t[i]==='*')i++;else if(t[i]==='/'){i++;d=1;}else if(t[i]==='^')throw 0;var f=fac();r=d?{t:'div',a:r,b:f}:{t:'mul',a:r,b:f};}return r;}
-  function fac(){if(t[i]==='-'){i++;return {t:'neg',a:fac()};}if(t[i]==='+'){i++;return fac();}var b=base();if(t[i]==='^'){i++;return {t:'pow',a:b,b:fac()};}return b;}
+  function fac(){if(t[i]==='-'){i++;return {t:'neg',a:fac()};}if(t[i]==='+'){i++;return fac();}var b=base();if(t[i]==='^'){i++;var e=fac();if(e.t==='grp'&&e.a.t==='num')e=e.a;return {t:'pow',a:b,b:e};}return b;}
   function base(){var k=t[i++];if(k===undefined)throw 0;if(k==='('){var r=sum();if(t[i++]!==')')throw 0;return r.t==='sum'?r:{t:'grp',a:r};}
     if(k==='cbrt')return {t:'cbrt',a:base()};if(k==='sqrt')return {t:'sqrt',a:base()};if(k==='pi')return {t:'pi'};if(/^[\d.]/.test(k))return {t:'num',v:parseFloat(k),s:k};if(/^[a-zA-Z]$/.test(k))return {t:'let',v:k};throw 0;}
   try{var r=sum();if(i!==t.length)return null;return r;}catch(e){return null;}
@@ -91,17 +91,18 @@ function number(s,post,pre){
   if(m=/^\(?(-?)\s*(\d+)\)?\s*\/\s*(-?)(\d+)$/.exec(s))return +m[4]?{v:(m[1]?-1:1)*(m[3]?-1:1)*m[2]/m[4],k:'frac',n:+m[2],d:+m[4]}:null;
   if(/^[-+]?\s*(\d+\.?\d*|\.\d+)$/.test(s)){s=s.replace(/\s|\+/g,'');return {v:parseFloat(s),k:s.indexOf('.')<0?'int':'dec',dp:(s.split('.')[1]||'').length};}return null;}
 function num(s,a,o,post,pre){o=o||{};var x=number(s,post,pre),y=number(a);if(!x)return R(0,UNREAD);
-  if(!same(x.v,y.v)){if(o.r&&Math.abs(x.v-y.v)<=1.01*Math.pow(10,-(y.dp||0)))return R(0,'Nearly. Check your rounding.');
+  if(!same(x.v,y.v)&&!(o.tol&&Math.abs(x.v-y.v)<=o.tol+1e-9)){if(o.r&&Math.abs(x.v-y.v)<=1.01*Math.pow(10,-(y.dp||0)))return R(0,'Nearly. Check your rounding.');
     if(o.r&&Math.abs(x.v-y.v)<Math.abs(y.v)*.006)return R(0,'Nearly. Check your rounding.');if(same(x.v,-y.v)&&y.v)return R(0,'Not quite. Check the sign.');return R(0,'Not quite. Try again.');}
   if(o.z&&x.dp!==y.dp)return R(0,'Right value, but check how many figures the answer needs to show.');
   if(o.d3&&!/^\d{3}(\.\d+)?\D*$/.test(norm(s)))return R(0,'Right angle. Now write the bearing with 3 figures.');
-  if(o.f==='dec'&&(x.k==='frac'||x.k==='mixed'))return R(0,'Right value. Now write it as a decimal.');
+  if((o.f==='dec'||o.dp)&&(x.k==='frac'||x.k==='mixed'))return R(0,'Right value. Now write it as a decimal.');if(o.dp&&(x.dp||0)!==o.dp)return R(0,'Right value. Now write it with '+o.dp+' decimal place'+(o.dp>1?'s':'')+'.');if(o.f==='fr'&&x.k==='dec')return R(0,'Right value. Now write it as a fraction.');
   if(o.f==='frac'||o.f==='mixed'||o.f==='top'){if(x.k==='dec')return R(0,'Right value. Now write it as a fraction.');if(x.n&&gcd(x.n,x.d)>1)return R(0,'Right value, but the fraction is not in its simplest form.');
     if(o.f==='mixed'&&x.k==='frac'&&x.n>x.d)return R(0,'Right value. Now write it as a mixed number.');if(o.f==='top'&&x.k==='mixed')return R(0,'Right value. Now write it as one fraction.');
     if(x.k==='mixed'&&x.n>=x.d)return R(0,'Right value, but the fraction part must be less than 1.');}
   return R(1);}
 function many(s){s=String(s);if(!/,\s/.test(s))s=s.replace(/,/g,' , ');return norm(s).replace(/[{}()]/g,'').split(/\s*(?:,|;|\band\b|\bor\b)\s*/).filter(function(x){return x!=='';});}
-function list(s,a,o){
+function list(s,a,o){var r=list1(s,a,o);if(!r.ok&&/,/.test(s)&&/,\s/.test(s)){var q=list1(String(s).replace(/,\s*/g,' , '),a,o);if(q.ok)return q;}return r;}
+function list1(s,a,o){
   const keys=many(a);
   const x=many(s).map((token,i)=>{
     const pct=keys[i]?.endsWith('%');
@@ -112,18 +113,23 @@ function list(s,a,o){
   if (!x.length || x.some(k=>!k)) return R(0,UNREAD);
   if(o&&o.u){var c=function(p,q){return p.v-q.v;};x.sort(c);y.sort(c);}
   if(x.length<y.length){if(x.every(function(p){return y.some(function(q){return same(p.v,q.v);});}))return R(0,'So far so good, but there is more to find.');}
-  return x.length===y.length&&x.every(function(p,i){return same(p.v,y[i].v);})?R(1):R(0,'Not quite. Try again.');}
+  return x.length===y.length&&x.every(function(p,i){return same(p.v,y[i].v)||(o&&o.tol&&Math.abs(p.v-y[i].v)<=o.tol+1e-9);})?R(1):R(0,'Not quite. Try again.');}
 function coord(s,a){var x=many(s).map(function(z){return number(z);}),y=many(a).map(function(z){return number(z);});if(x.length!==2||!x[0]||!x[1])return R(0,UNREAD);if(same(x[0].v,y[0].v)&&same(x[1].v,y[1].v))return R(1);
   return same(x[0].v,y[1].v)&&same(x[1].v,y[0].v)?R(0,'Check the order of the two numbers.'):R(0,'Not quite. Try again.');}
-function ratio(s,a){var f=function(z){return norm(z).split(/\s*(?::|\bto\b)\s*/).map(function(z){return number(z);});},x=f(s),y=f(a);if(x.length<2||x.some(function(k){return !k;}))return R(0,UNREAD);if(x.length!==y.length)return R(0,'Not quite. Try again.');
-  if(x.every(function(p,i){return same(p.v,y[i].v);}))return R(1);return x.every(function(p,i){return same(p.v*y[0].v,y[i].v*x[0].v);})?R(0,'That ratio is equal, but it is not in the form asked for.'):R(0,'Not quite. Try again.');}
+function ratio(s,a,o){var f=function(z){return norm(z).split(/\s*(?::|\bto\b)\s*/).map(function(z){return number(z);});},x=f(s),y=f(a);if(x.length<2||x.some(function(k){return !k;}))return R(0,UNREAD);if(x.length!==y.length)return R(0,'Not quite. Try again.');
+  if(x.every(function(p,i){return same(p.v,y[i].v);}))return R(1);return x.every(function(p,i){return same(p.v*y[0].v,y[i].v*x[0].v);})?R(o&&o.any&&x[0].v,'That ratio is equal, but it is not in the form asked for.'):R(0,'Not quite. Try again.');}
 function clock(s){var m=/^(\d{1,2})\s*[:.h]?\s*(\d{2})?\s*(am|pm|a\.m\.?|p\.m\.?)?$/i.exec(norm(s));if(!m&&/^noon|midday$/i.test(s))return {h:12,m:0,p:'p'};if(!m)return null;var q=/^\d{4}$/.test(norm(s));var h=+m[1],n=+(m[2]||0);if(h>24||n>59)return null;return {h:h,m:n,p:m[3]?m[3][0].toLowerCase():'',q:q};}
 function h24(c){return (c.p==='p'&&c.h<12?c.h+12:c.p==='a'&&c.h===12?0:c.h)*60+c.m;}
 function time(s,a){var x=clock(s),y=clock(a);if(!x)return R(0,UNREAD);if(x.p&&(x.h>12||x.h<1))return R(0,'With am or pm, the hour goes from 1 to 12.');if(h24(x)===h24(y)){if(y.p&&!x.p)return R(0,'Right time. Now write it with am or pm.');if(!y.p&&x.p)return R(0,'Right time. Now write it with the 24-hour clock.');return R(1);}if(!x.p&&x.h%12===y.h%12&&x.m===y.m)return R(0,'Check morning or afternoon: use am or pm, or the 24-hour clock.');return R(0,'Not quite. Try again.');}
 function nocash(s){return String(s).replace(/AED|CHF|SAR|[ASC]?\$|[\u00a3\u20ac]/g,'');}
-function expr(s,a){s=nocash(s);var y=parse(a),L=letters(y),noX=L.indexOf('x')<0&&L.indexOf('X')<0,t=noX&&L.length?norm(s).replace(/([\d)])\s*[xX]\s*(?=[\d(])|(\S) [xX] (?=\S)/g,'$1$2*'):s,x=parse(t,noX&&!L.length);if(!x)return R(0,UNREAD);fixcase(x,L);
+function expr(s,a,o){s=nocash(s);var y=parse(a),L=letters(y),noX=L.indexOf('x')<0&&L.indexOf('X')<0,t=noX&&L.length?norm(s).replace(/([\d)])\s*[xX]\s*(?=[\d(])|(\S) [xX] (?=\S)/g,'$1$2*'):s,x=parse(t,noX&&!L.length);if(!x)return R(0,UNREAD);fixcase(x,L);
   var M=letters(x);if(M.some(function(l){return L.indexOf(l)<0;}))return R(0,L.length?'Use only the letters in the question.':UNREAD);
-  for(var k=0,c=0;k<60&&c<6;k++){var E=env(L,k),p=ev(x,E),q=ev(y,E);if(!isFinite(q))continue;c++;if(!same(p,q))return R(0,'Not quite. Try again.');}if(!c)return R(0,UNREAD);
+  for(var k=0,c=0;k<60&&c<6;k++){var E=env(L,k),p=ev(x,E),q=ev(y,E);if(!isFinite(q))continue;c++;if(!same(p,q))return R(0,'Not quite. Try again.');}if(!c)return R(0,UNREAD);if(o&&o.any)return R(1);
+  var has=function(n,t){var c=0;walk(n,function(k){if(t(k))c=1;});return c;},root=function(k){return k.t==='sqrt'||k.t==='cbrt';},isPi=function(k){return k.t==='pi';};
+  if(has(y,isPi)&&!has(x,isPi))return R(0,'Right value. Now write it with π.');if(has(y,root)&&!has(x,root)&&!L.length)return R(0,'Right value. Now write it with a root.');
+  if(!has(y,function(k){return k.t==='div'&&has(k.b,root);})&&has(x,function(k){return k.t==='div'&&has(k.b,root);}))return R(0,'Right value. Now write it without a root on the bottom.');
+  if(!L.length&&/^\d(\.\d+)?\*10\^/.test(a.replace(/\s/g,''))){if(!/^\d(\.\d+)?\*10\^\(?-?\d+\)?$/.test(norm(s).replace(/\s/g,'').replace(/x/gi,'*'))||/^0/.test(norm(s)))return R(0,'Right value. Now write it in standard form.');return R(1);}
+  if(!L.length&&/\^/.test(a)&&!/sqrt|pi/.test(a)&&!/\^/.test(norm(s)))return R(0,'Right value. Now write it with powers.');
   if(L.length&&a.indexOf('*')<0&&norm(t).indexOf('*')>=0)return R(0,'That is equal. Now write it without a multiplication sign.');
   var np=function(n){var c=0;walk(n,function(k){if(k.t==='pow'&&ev(k.b,{})<0)c=1;});return c;};if(L.length&&np(x)>np(y))return R(0,'That is equal. Now write it without negative powers.');
   var sx=strip(x).t==='sum',sy=strip(y).t==='sum';
@@ -132,8 +138,9 @@ function sides(s,xm){var p=norm(s).split('=');if(p.length!==2)return null;var l=
 function eqn(s,a,o){o=o||{};s=nocash(s);if(/\u00b1/.test(s))return R(0,UNREAD);var y=sides(a),L=letters({t:'sum',a:y}),x=sides(s,L.indexOf('x')<0&&L.indexOf('X')<0);if(!x)return R(0,'Enter an equation with an = sign.');x.forEach(function(k){fixcase(k,L);});
   if(letters({t:'sum',a:x}).some(function(l){return L.indexOf(l)<0;}))return R(0,'Use only the letters in the question.');
   var one=function(p){return p.some(function(u,i){return u.t==='let'&&strip(p[1-i]).t==='num';});};if(one(x)&&!one(y))return R(0,'That looks like the solution. Enter the equation.');
-  var c=null;for(var k=0,cnt=0;k<60&&cnt<7;k++){var E=env(L,k),p=ev(x[0],E)-ev(x[1],E),q=ev(y[0],E)-ev(y[1],E);if(!isFinite(q))continue;cnt++;if(!isFinite(p))return R(0,'Not quite. Try again.');if(Math.abs(q)<1e-9)continue;var z=p/q;if(c===null)c=z;else if(Math.abs(z-c)>1e-7*Math.max(1,Math.abs(c)))c=0;if(!c||Math.abs(c)<1e-9)break;}
+  if(o.int){var bad=0;x.forEach(function(u){walk(u,function(k){if(k.t==='div'||(k.t==='num'&&k.v!==Math.round(k.v)))bad=1;});});}var c=null;for(var k=0,cnt=0;k<60&&cnt<7;k++){var E=env(L,k),p=ev(x[0],E)-ev(x[1],E),q=ev(y[0],E)-ev(y[1],E);if(!isFinite(q))continue;cnt++;if(!isFinite(p))return R(0,'Not quite. Try again.');if(Math.abs(q)<1e-9)continue;var z=p/q;if(c===null)c=z;else if(Math.abs(z-c)>1e-7*Math.max(1,Math.abs(c)))c=0;if(!c||Math.abs(c)<1e-9)break;}
   if(!c||Math.abs(c)<1e-9){var sub=strip(y[0]).t==='let'&&letters(y[1]).indexOf(y[0].v)<0;if(sub){var i0=x[0].t==='let'&&x[0].v===y[0].v?1:x[1].t==='let'&&x[1].v===y[0].v?0:-1;if(i0>=0){for(var ok=1,fin=0,j=0;j<60;j++){var F=env(L,j);if(!isFinite(ev(y[1],F)))continue;fin++;if(!same(ev(x[i0],F),ev(y[1],F)))ok=0;}if(ok&&fin>2)return R(1);}}return R(0,'Not quite. Try again.');}
+  if(bad)return R(0,'That is equal. Now write it with whole numbers only.');if(o.any)return R(1);
   if(y.every(function(u){return u.t!=='let';})&&x.some(function(u){return u.t==='let';})&&(o.form||L.length===1))return R(0,'That is equal, but it is not in the form asked for.');
   if(y[0].t==='let'&&letters(y[1]).indexOf(y[0].v)<0){var i=x[0].t==='let'&&x[0].v===y[0].v?1:x[1].t==='let'&&x[1].v===y[0].v?0:-1;if(i<0)return R(0,'That is equal, but write it as '+y[0].v+' = ...');if(size(x[i])>size(y[1])+1||inner(x[i])>inner(y[1])+1)return R(0,'That is equal, but it is not finished.');}
   return R(1);}
